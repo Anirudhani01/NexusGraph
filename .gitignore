@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.cache/
+neo4j_data/
+node_modules/
+*.egg-info/

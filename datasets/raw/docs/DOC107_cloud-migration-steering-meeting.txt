@@ -1,0 +1,8 @@
+Meeting: Cloud Migration steering meeting
+Date: 2026-02-12
+
+Agenda: status review of Cloud Migration (Cloud Migration).
+The discussion on Cloud Migration was opened by Riya Rao, the project manager.
+Decision: Adopt Prometheus as the primary datastore.
+Cloud Migration is affected by this decision.
+The Leave Policy influenced the decision.

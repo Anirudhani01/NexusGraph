@@ -1,0 +1,4 @@
+Subject: Change in ownership
+Date: 2025-11-16
+
+As of 2025-11-16, the Mumbai Platform team no longer owns BR-109, and ownership is now held by the London Compliance team.

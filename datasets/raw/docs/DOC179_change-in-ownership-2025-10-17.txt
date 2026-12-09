@@ -1,0 +1,4 @@
+Subject: Change in ownership
+Date: 2025-10-17
+
+Please be advised that effective 2025-10-17, ownership of Cloud Migration moves from the London Compliance team to the Chennai Infrastructure team.

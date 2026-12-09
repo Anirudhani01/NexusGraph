@@ -1,0 +1,8 @@
+Meeting: Partner API steering meeting
+Date: 2026-10-20
+
+Agenda: status review of Partner API (PA-116).
+Neha Reddy, the project manager, opened the discussion on Partner API.
+Decision: Add a second engineering team.
+This decision affects PA-116.
+The decision was influenced by the API Security Standard.

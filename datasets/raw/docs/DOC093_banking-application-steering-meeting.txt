@@ -1,0 +1,8 @@
+Meeting: Banking Application steering meeting
+Date: 2025-01-07
+
+Agenda: status review of Banking Application.
+Rahul Singh, the project manager, opened the discussion on Banking App.
+Decision: Replace legacy integration with an API.
+This decision affects Banking Application.
+The decision was influenced by the Enterprise Security Policy.

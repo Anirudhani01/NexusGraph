@@ -1,0 +1,8 @@
+Meeting: Data Lake steering meeting
+Date: 2025-04-04
+
+Agenda: status review of Data Lake.
+The discussion on Data Lake (DL-104) was opened by Chloe Rao, the project manager.
+Decision: Adopt Prometheus as the primary datastore.
+Data Lake is affected by this decision.
+The Secure Development Lifecycle influenced the decision.

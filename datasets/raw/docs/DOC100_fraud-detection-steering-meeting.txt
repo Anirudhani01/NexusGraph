@@ -1,0 +1,7 @@
+Meeting: Fraud Detection steering meeting
+Date: 2026-02-20
+
+Agenda: status review of FD-103.
+Sanjay Patel, the project manager, opened the discussion on Fraud Detection.
+Decision: Freeze scope until security review.
+This decision affects Fraud Detection.

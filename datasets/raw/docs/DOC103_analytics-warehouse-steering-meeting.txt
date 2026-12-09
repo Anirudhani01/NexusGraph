@@ -1,0 +1,8 @@
+# Meeting: Analytics Warehouse steering meeting
+Date: 2025-04-08
+
+Agenda: status review of Analytics Warehouse.
+Sneha Naidu, the project manager, opened the discussion on Analytics Warehouse.
+Decision: Replace legacy integration with an API.
+This decision affects Analytics Warehouse (AW-128).
+The decision was influenced by the AI Usage Policy.

@@ -1,0 +1,8 @@
+Meeting: Inventory Sync steering meeting
+Date: 2026-01-25
+
+Agenda: status review of Inventory Sync.
+Liam Kapoor, the project manager, opened the discussion on Inventory Sync (IS-122).
+Decision: Delay launch by one quarter.
+This decision affects Inventory Sync.
+The decision was influenced by the Remote Work Policy.

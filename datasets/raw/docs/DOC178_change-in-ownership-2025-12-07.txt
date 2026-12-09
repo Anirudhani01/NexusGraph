@@ -1,0 +1,4 @@
+Subject: Change in ownership
+Date: 2025-12-07
+
+As of 2025-12-07, the London Compliance team transfers ownership of Recommendation Engine to the Hyderabad Analytics team.

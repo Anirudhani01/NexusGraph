@@ -1,0 +1,8 @@
+Meeting: Pricing Optimizer steering meeting
+Date: 2025-05-21
+
+Agenda: status review of PO-114.
+Daniel Singh, the project manager, opened the discussion on Pricing Optimizer.
+Decision: Add a second engineering team.
+This decision affects Pricing Optimizer (PO-114).
+The decision was influenced by the Incident Response Policy.

@@ -1,0 +1,5 @@
+Meeting: Reporting Studio steering meeting
+Date: 2026-11-14
+
+Agenda: status review of Reporting Studio.
+During the discussion on RS-121 opened by project manager Chloe Rao, it was decided to replace legacy integration with an API. This decision affects Reporting Studio.

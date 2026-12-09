@@ -1,0 +1,8 @@
+Meeting: Document Vault steering meeting
+Date: 2025-10-09
+
+Agenda: status review of Document Vault (DV-117).
+Noah Nair, the project manager, opened the discussion on DV-117.
+Decision: Replace legacy integration with an API.
+This decision affects DV-117.
+The decision was influenced by the Expense Policy.

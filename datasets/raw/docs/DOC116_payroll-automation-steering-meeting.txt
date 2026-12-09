@@ -1,0 +1,8 @@
+# Meeting: Payroll Automation steering meeting
+Date: 2025-03-17
+
+Agenda: status review of Payroll Automation.
+Aarav Kulkarni, who is the project manager, opened the discussion regarding Payroll Automation.
+Decision: Adopt Snowflake as the primary datastore.
+Payroll Automation (PA-123) is affected by this decision.
+The Data Classification Policy influenced the decision.

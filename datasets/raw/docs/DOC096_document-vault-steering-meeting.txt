@@ -1,0 +1,7 @@
+Meeting: Document Vault steering meeting
+Date: 2025-06-02
+
+Agenda: status review of DV-117.
+The discussion on DV-117 was opened by Noah Nair, the project manager. 
+A decision was made to delay launch by one quarter. 
+Document Vault is affected by this decision.

@@ -1,0 +1,8 @@
+Meeting: Observability Stack steering meeting
+Date: 2026-10-12
+
+Agenda: status review of Observability Stack.
+Aarav Kapoor, the project manager, opened the discussion on OS-126.
+Decision: Delay launch by one quarter.
+This decision affects OS-126.
+The decision was influenced by the Privacy Policy.

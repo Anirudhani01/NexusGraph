@@ -1,0 +1,8 @@
+Meeting: Learning Portal steering meeting
+Date: 2025-05-24
+
+Agenda: status review of Learning Portal (LP-124).
+Noah Menon, the project manager, opened the discussion on Learning Portal.
+Decision: Add a second engineering team.
+This decision affects Learning Portal.
+The decision was influenced by the API Security Standard.

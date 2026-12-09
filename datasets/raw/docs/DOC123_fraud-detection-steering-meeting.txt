@@ -1,0 +1,7 @@
+Meeting: Fraud Detection steering meeting
+Date: 2026-07-27
+
+Agenda: status review of Fraud Detection.
+Vikram Verma, the project manager, opened the discussion on FD-103.
+Decision: Delay launch by one quarter.
+This decision affects Fraud Detection (FD-103).

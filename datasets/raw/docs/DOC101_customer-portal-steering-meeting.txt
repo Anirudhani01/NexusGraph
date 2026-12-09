@@ -1,0 +1,8 @@
+Meeting: Customer Portal steering meeting
+Date: 2026-10-15
+
+Agenda: status review of Customer Portal (CP-102).
+Neha Rao, the project manager, opened the discussion on Customer Portal.
+Decision: Adopt Feature Store as the primary datastore.
+This decision affects CP-102.
+The decision was influenced by the Logging Standard.

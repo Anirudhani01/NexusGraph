@@ -1,0 +1,7 @@
+Meeting: Inventory Sync steering meeting
+Date: 2025-10-15
+
+Agenda: status review of Inventory Sync.
+Liam Kapoor, the project manager, opened the discussion on Inventory Sync.
+Decision: Replace legacy integration with an API.
+This decision affects Inventory Sync (Inventory Sync).

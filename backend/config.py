@@ -1,0 +1,24 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    google_api_key: str = ""
+    neo4j_uri: str = "bolt://localhost:7687"
+    neo4j_username: str = "neo4j"
+    neo4j_password: str = "nexusgraph-dev"
+    neo4j_test_uri: str = "bolt://localhost:7688"
+    llm_fast_model: str = "gemini-3.5-flash-lite"
+    llm_strong_model: str = "gemini-3.5-flash"
+    embedding_model: str = "BAAI/bge-base-en-v1.5"
+    embedding_dim: int = 768
+    chunk_max_tokens: int = 700
+    chunk_overlap_tokens: int = 100
+    chunk_min_tokens: int = 60
+    llm_cache_dir: str = ".cache/llm"
+    llm_min_interval_s: float = 0.2  # simple rate limit between calls
+    llm_max_retries: int = 5
+
+
+settings = Settings()

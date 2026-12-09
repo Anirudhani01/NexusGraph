@@ -1,0 +1,8 @@
+Meeting: Analytics Warehouse steering meeting
+Date: 2026-08-04
+
+Agenda: status review of Analytics Warehouse.
+Sneha Naidu, serving as the project manager, opened the discussion on Analytics Warehouse.
+Decision: Freeze scope until security review.
+This decision affects Analytics Warehouse.
+The Access Control Policy influenced the decision.

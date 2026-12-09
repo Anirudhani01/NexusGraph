@@ -1,0 +1,7 @@
+Meeting: Analytics Warehouse steering meeting
+Date: 2026-03-21
+
+Agenda: status review of Analytics Warehouse.
+Sneha Naidu, the project manager, opened the discussion on Analytics Warehouse.
+Decision: Add a second engineering team.
+This decision affects Analytics Warehouse.

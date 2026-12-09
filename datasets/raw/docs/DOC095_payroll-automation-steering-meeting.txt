@@ -1,0 +1,8 @@
+Meeting: Payroll Automation steering meeting
+Date: 2026-11-22
+
+Agenda: status review of PA-123.
+Aarav Kulkarni, acting as the project manager, opened the discussion regarding PA-123.
+Decision: Freeze scope until security review.
+Payroll Automation is affected by this decision.
+The Acceptable Use Policy influenced the decision.

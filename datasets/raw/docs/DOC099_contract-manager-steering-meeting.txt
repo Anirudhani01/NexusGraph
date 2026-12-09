@@ -1,0 +1,6 @@
+Meeting: Contract Manager steering meeting
+Date: 2025-03-24
+
+Agenda: status review of Contract Manager (CM-127).
+Decision: Add a second engineering team.
+This decision affects CM-127.

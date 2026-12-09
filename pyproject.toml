@@ -1,0 +1,33 @@
+[project]
+name = "nexusgraph"
+version = "0.1.0"
+description = "Adaptive evidence-guided GraphRAG for enterprise knowledge"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "langchain>=0.3",
+  "langchain-google-genai",
+  "langchain-neo4j",
+  "neo4j>=5.20",
+  "sentence-transformers",
+  "python-dotenv",
+  "pydantic>=2",
+  "pydantic-settings",
+  "faker",
+  "python-docx>=1.2.0",
+  "fpdf2>=2.9.0",
+  "pymupdf>=2.2",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs Neo4j and/or the Gemini API"]
+
+[tool.setuptools.packages.find]
+include = ["backend*", "data_generation*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

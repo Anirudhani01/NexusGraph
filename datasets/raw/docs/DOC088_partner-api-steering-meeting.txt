@@ -1,0 +1,7 @@
+# Meeting: Partner API steering meeting
+Date: 2025-07-08
+
+- Agenda: status review of Partner API (PA-116).
+- Noah Verma, the project manager, opened the discussion on Partner API.
+- Decision: Replace legacy integration with an API.
+- This decision affects Partner API.

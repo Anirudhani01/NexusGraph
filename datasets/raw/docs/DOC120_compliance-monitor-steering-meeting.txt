@@ -1,0 +1,8 @@
+# Meeting: Compliance Monitor steering meeting
+Date: 2026-07-23
+
+Agenda: status review of CM-118.
+The discussion on Compliance Monitor was opened by Sofia Singh, the project manager.
+Decision: Replace legacy integration with an API.
+Compliance Monitor (CM-118) is affected by this decision.
+The Access Control Policy influenced the decision.

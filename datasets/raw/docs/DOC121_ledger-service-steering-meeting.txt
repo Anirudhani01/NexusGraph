@@ -1,0 +1,7 @@
+Meeting: Ledger Service steering meeting
+Date: 2026-07-22
+
+Agenda: status review of LS-112.
+Diya Iyer, the project manager, opened the discussion on LS-112.
+Decision: Adopt Superset as the primary datastore.
+This decision affects Ledger Service.

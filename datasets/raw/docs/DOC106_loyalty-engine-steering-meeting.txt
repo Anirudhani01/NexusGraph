@@ -1,0 +1,7 @@
+Meeting: Loyalty Engine steering meeting
+Date: 2025-11-19
+
+Agenda: status review of Loyalty Engine.
+Sneha Singh, who serves as the project manager, initiated the discussion regarding Loyalty Engine.
+Decision: Adopt GraphQL as the primary datastore.
+Loyalty Engine (LE-106) is affected by this decision.

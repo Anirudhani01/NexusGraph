@@ -1,0 +1,8 @@
+# Meeting: Billing Revamp steering meeting
+Date: 2025-12-29
+
+Agenda: status review of Billing Revamp.
+Sneha Khan opened the discussion on Billing Revamp (BR-109) in the role of project manager.
+Decision: Migrate to a managed cloud service.
+Billing Revamp is affected by this decision.
+The Backup and Recovery Policy influenced the decision.

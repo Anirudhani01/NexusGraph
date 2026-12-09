@@ -1,0 +1,7 @@
+# Billing Revamp steering meeting
+Date: 2025-04-15
+
+Agenda: status review of Billing Revamp (BR-109).
+Decision: Delay launch by one quarter.
+This decision affects BR-109.
+The decision was influenced by the Third-Party Risk Policy.

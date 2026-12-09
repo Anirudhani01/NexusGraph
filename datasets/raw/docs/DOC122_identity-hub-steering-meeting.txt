@@ -1,0 +1,8 @@
+# Meeting: Identity Hub steering meeting
+Date: 2026-01-30
+
+Agenda: status review of IH-111.
+Riya Bose, the project manager, opened the discussion on IH-111.
+Decision: Adopt Grafana as the primary datastore.
+This decision affects IH-111.
+The decision was influenced by the Secure Development Lifecycle.

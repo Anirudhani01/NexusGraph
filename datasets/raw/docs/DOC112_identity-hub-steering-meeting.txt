@@ -1,0 +1,6 @@
+Meeting: Identity Hub steering meeting
+Date: 2025-01-31
+
+Agenda: status review of Identity Hub.
+Decision: Add a second engineering team.
+This decision affects Identity Hub.

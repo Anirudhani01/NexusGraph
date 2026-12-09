@@ -1,0 +1,8 @@
+Meeting: Identity Hub steering meeting
+Date: 2026-09-12
+
+Agenda: status review of Identity Hub.
+The discussion on Identity Hub was opened by Riya Bose, the project manager.
+Decision: Replace legacy integration with an API.
+Identity Hub is affected by this decision.
+The Secure Development Lifecycle influenced the decision.

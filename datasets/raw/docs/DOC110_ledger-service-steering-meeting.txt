@@ -1,0 +1,7 @@
+Meeting: Ledger Service steering meeting
+Date: 2025-02-24
+
+Agenda: status review of Ledger Service (LS-112).
+Decision: Adopt Flutter as the primary datastore.
+This decision affects LS-112.
+The decision was influenced by the Access Control Policy.
