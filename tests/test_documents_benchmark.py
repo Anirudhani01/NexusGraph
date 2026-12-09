@@ -142,3 +142,35 @@ def test_rewrite_guard_accepts_faithful_text_and_rejects_bad(world, docs):
     other_team = next(n["name"] for n in world["nodes"] if n["label"] == "Team" and n["name"] not in doc["text"])
     assert any("not in the original" in p for p in rw.problems(doc, doc["text"] + f" Also the {other_team} team agreed."))
     assert rw.problems(doc, "Nothing here.")  # facts missing
+
+
+TECH_SUBTYPES = {"teams_using_tech", "employees_using_tech", "policies_for_tech", "managers_using_tech", "tech_usage",
+                 "motivating_example"}
+
+
+def test_technology_questions_are_about_the_technology_named_in_the_question(world, questions):
+    """Regression: a late-binding bug once answered every technology question for the last technology."""
+    names = {n["id"]: n["name"] for n in world["nodes"] if n["label"] == "Technology"}
+    qs = [q for q in questions if q["subtype"] in TECH_SUBTYPES]
+    assert len(qs) > 50
+    for q in qs:
+        named = {i for i, n in names.items() if n in q["question"]}
+        uses_targets = {k[2] for k in q["expected_edges"] if k[0] == "USES"}
+        assert uses_targets and uses_targets <= named, (q["question"], uses_targets)
+
+
+def test_tech_usage_counts_match_independent_recomputation(world, questions):
+    names = {n["id"]: n["name"] for n in world["nodes"] if n["label"] == "Technology"}
+    for q in [q for q in questions if q["subtype"] == "tech_usage" and q["user_access"] == "confidential"]:
+        tid = next(i for i, n in names.items() if n in q["question"])
+        assert q["answer"] == len({e["src"] for e in world["edges"] if e["type"] == "USES" and e["dst"] == tid and e["valid_to"] is None})
+
+
+def test_every_question_names_its_anchor_entity(world, questions):
+    """The first expected entity of single-anchor questions must appear in the question text (by name or alias)."""
+    nodes = {n["id"]: n for n in world["nodes"]}
+    for q in [q for q in questions if q["subtype"] in ("owner", "manager", "policies", "technologies", "team_size", "department")]:
+        anchor = nodes[q["expected_entities"][0] if q["expected_entities"][0] in nodes and nodes[q["expected_entities"][0]]["label"] in ("Project", "Team") else
+                       next(i for i in q["expected_entities"] if nodes[i]["label"] in ("Project", "Team"))]
+        surfaces = [anchor.get("name", "")] + list(anchor.get("aliases", []))
+        assert any(s and s in q["question"] for s in surfaces), q["question"]

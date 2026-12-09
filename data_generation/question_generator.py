@@ -39,8 +39,8 @@ class Gen:
     def make(self, category, subtype, level, question, answer, edges, entities, as_of=None, groups=None):
         ix = self.ix
         edges = [e for e in edges if ix.visible(e, level)]
-        if not edges:
-            return None
+        if not edges or (not isinstance(answer, int) and not list(answer)):
+            return None  # nothing to answer from (e.g. no visible project uses this technology)
         evidence = []
         for e in edges:
             docs = self.facts_to_docs.get(edge_key(e))
@@ -61,6 +61,10 @@ class Gen:
 
     def spec(self, category, subtype, fn):
         self.specs.append((category, subtype, fn))
+
+    def users(self, tech: dict, level: str) -> list[dict]:
+        """Current USES edges into a technology (a method, not a loop-local closure, to avoid late binding)."""
+        return self.vis(self.ix.in_at("USES", tech["id"]), level)
 
     def vis(self, items, level):
         return [e for e in items if self.ix.visible(e, level)]
@@ -111,15 +115,13 @@ class Gen:
             self.spec("aggregation", "a3", a3)
 
         for t in techs:
-            def users(level, t=t):
-                return self.vis(ix.in_at("USES", t["id"]), level)
             def m1(level, t=t):
-                u = users(level)
+                u = self.users(t, level)
                 own = [o for e in u for o in self.vis(ix.in_at("OWNS", e["src"]), level)]
                 return self.make("multi_hop", "teams_using_tech", level, f"Which teams own projects that use {t['name']}?",
                                  [N[o["src"]]["name"] for o in own], u + own, [t["id"]] + [e["src"] for e in u] + [o["src"] for o in own])
             def m2(level, t=t):
-                u = users(level)
+                u = self.users(t, level)
                 ws = [w for e in u for w in self.vis(ix.in_at("WORKS_ON", e["src"]), level)]
                 if len({w["src"] for w in ws}) > 15:
                     return None
@@ -127,7 +129,7 @@ class Gen:
                                  f"Which employees currently work on projects that use {t['name']}?",
                                  [N[w["src"]]["name"] for w in ws], u + ws, [t["id"]] + [e["src"] for e in u] + [w["src"] for w in ws])
             def m3(level, t=t):
-                u = users(level)
+                u = self.users(t, level)
                 gp = [g for e in u for g in self.vis(ix.out_at("GOVERNED_BY", e["src"]), level)]
                 if len({g["dst"] for g in gp}) > 15:
                     return None
@@ -135,12 +137,12 @@ class Gen:
                                  f"Which policies govern the projects that use {t['name']}?",
                                  [N[g["dst"]]["title"] for g in gp], u + gp, [t["id"]] + [e["src"] for e in u] + [g["dst"] for g in gp])
             def m5(level, t=t):
-                u = users(level)
+                u = self.users(t, level)
                 mg = [m for e in u for m in self.vis(ix.in_at("MANAGES", e["src"]), level)]
                 return self.make("multi_hop", "managers_using_tech", level, f"Who manages the projects that use {t['name']}?",
                                  [N[m["src"]]["name"] for m in mg], u + mg, [t["id"]] + [e["src"] for e in u] + [m["src"] for m in mg])
             def a4(level, t=t):
-                u = users(level)
+                u = self.users(t, level)
                 return self.make("aggregation", "tech_usage", level, f"How many projects currently use {t['name']}?", len(u), u, [t["id"]])
             for f in (m1, m2, m3, m5):
                 self.spec("multi_hop", f.__name__, f)
@@ -151,7 +153,7 @@ class Gen:
                     def m4(level, t=t, de=de):
                         if not ix.visible(de, level):
                             return None
-                        u = users(level)
+                        u = self.users(t, level)
                         ws = [w for e in u for w in self.vis(ix.in_at("WORKS_ON", e["src"]), level)]
                         gp = [g for e in u for g in self.vis(ix.out_at("GOVERNED_BY", e["src"]), level)]
                         emp = [N[w["src"]]["name"] for w in ws]
