@@ -1,0 +1,1583 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "split": "all",
+ "chunks": 292,
+ "chunks_failed": 0,
+ "validation": {
+  "raw": 1947,
+  "ok": 1939,
+  "dropped_ungrounded": 2,
+  "dropped_invalid_types": 2,
+  "flipped": 4
+ },
+ "all": {
+  "documents_scored": 209,
+  "relations": {
+   "tp": 1927,
+   "fp": 10,
+   "fn": 52,
+   "precision": 0.9948,
+   "recall": 0.9737,
+   "f1": 0.9842
+  },
+  "entities": {
+   "tp": 1987,
+   "fp": 10,
+   "fn": 25,
+   "precision": 0.995,
+   "recall": 0.9876,
+   "f1": 0.9913
+  },
+  "by_relation": {
+   "AFFECTS": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "DEPENDS_ON": {
+    "tp": 98,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "DEVELOPED_BY": {
+    "tp": 17,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.7727,
+    "recall": 0.7727,
+    "f1": 0.7727
+   },
+   "DISCUSSED_IN": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 19,
+    "precision": 1.0,
+    "recall": 0.525,
+    "f1": 0.6885
+   },
+   "GOVERNED_BY": {
+    "tp": 225,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9868,
+    "f1": 0.9934
+   },
+   "HAS_REQUIREMENT": {
+    "tp": 168,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.9882,
+    "recall": 0.9882,
+    "f1": 0.9882
+   },
+   "HAS_RISK": {
+    "tp": 55,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9821,
+    "recall": 0.9821,
+    "f1": 0.9821
+   },
+   "INFLUENCED_BY": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "MANAGES": {
+    "tp": 134,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9781,
+    "f1": 0.9889
+   },
+   "MEMBER_OF": {
+    "tp": 224,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.9912,
+    "recall": 1.0,
+    "f1": 0.9956
+   },
+   "OWNS": {
+    "tp": 123,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "PART_OF": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "PRODUCED": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 14,
+    "precision": 1.0,
+    "recall": 0.65,
+    "f1": 0.7879
+   },
+   "SUPERSEDES": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "USES": {
+    "tp": 239,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9958,
+    "f1": 0.9979
+   },
+   "WORKS_IN": {
+    "tp": 100,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "WORKS_ON": {
+    "tp": 406,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.9902,
+    "f1": 0.9951
+   }
+  },
+  "by_document_type": {
+   "email": {
+    "tp": 48,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "meeting_transcript": {
+    "tp": 145,
+    "fp": 0,
+    "fn": 36,
+    "precision": 1.0,
+    "recall": 0.8011,
+    "f1": 0.8896
+   },
+   "policy": {
+    "tp": 63,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9545,
+    "f1": 0.9767
+   },
+   "project_report": {
+    "tp": 1304,
+    "fp": 5,
+    "fn": 8,
+    "precision": 0.9962,
+    "recall": 0.9939,
+    "f1": 0.995
+   },
+   "roster": {
+    "tp": 200,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "team_overview": {
+    "tp": 167,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.9709,
+    "recall": 0.9709,
+    "f1": 0.9709
+   }
+  },
+  "by_format": {
+   "csv": {
+    "tp": 200,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "docx": {
+    "tp": 441,
+    "fp": 2,
+    "fn": 4,
+    "precision": 0.9955,
+    "recall": 0.991,
+    "f1": 0.9932
+   },
+   "html": {
+    "tp": 319,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9969,
+    "f1": 0.9984
+   },
+   "md": {
+    "tp": 445,
+    "fp": 7,
+    "fn": 9,
+    "precision": 0.9845,
+    "recall": 0.9802,
+    "f1": 0.9823
+   },
+   "pdf": {
+    "tp": 329,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.997,
+    "recall": 0.994,
+    "f1": 0.9955
+   },
+   "txt": {
+    "tp": 193,
+    "fp": 0,
+    "fn": 36,
+    "precision": 1.0,
+    "recall": 0.8428,
+    "f1": 0.9147
+   }
+  },
+  "temporal": {
+   "valid_from_accuracy_when_stated": 0.9501,
+   "valid_from_stated": 741,
+   "valid_to_accuracy_when_stated": 1.0,
+   "valid_to_stated": 24,
+   "open_edges_wrongly_closed": 0,
+   "open_edges": 1808
+  },
+  "false_positive_kinds": {
+   "not in gold graph (hallucinated/mislinked)": 10
+  },
+  "examples": {
+   "false_positive": [
+    {
+     "doc": "DOC015",
+     "triple": [
+      [
+       "Employee",
+       "isha reddy"
+      ],
+      "MEMBER_OF",
+      [
+       "Team",
+       "audit tracker"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC041",
+     "triple": [
+      [
+       "Employee",
+       "daniel menon"
+      ],
+      "MEMBER_OF",
+      [
+       "Team",
+       "risk dashboard"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_RISK",
+      [
+       "Risk",
+       "security vulnerability backlog has been identified as a risk for self-service kiosk"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "audit logging of all changes is established as a requirement for self-service kiosk"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "gdpr-compliant data export is mandated as a requirement for self-service kiosk (sk-129)"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC156",
+     "triple": [
+      [
+       "Technology",
+       "data warehouse"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "hyderabad engineering"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC161",
+     "triple": [
+      [
+       "System",
+       "notification service"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "chennai infrastructure"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC167",
+     "triple": [
+      [
+       "System",
+       "rules engine"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "london compliance"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC169",
+     "triple": [
+      [
+       "Technology",
+       "monitoring platform"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "singapore payments"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC174",
+     "triple": [
+      [
+       "System",
+       "ledger core"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "austin compliance"
+      ]
+     ]
+    }
+   ],
+   "false_negative": [
+    {
+     "doc": "DOC002",
+     "triple": [
+      [
+       "Employee",
+       "sneha gupta"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "customer portal"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC015",
+     "triple": [
+      [
+       "Employee",
+       "isha reddy"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "audit tracker"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC030",
+     "triple": [
+      [
+       "Project",
+       "treasury hub"
+      ],
+      "USES",
+      [
+       "Technology",
+       "notification service"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC041",
+     "triple": [
+      [
+       "Employee",
+       "daniel menon"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "risk dashboard"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC044",
+     "triple": [
+      [
+       "Employee",
+       "daniel menon"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "risk dashboard"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_RISK",
+      [
+       "Risk",
+       "security vulnerability backlog"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "gdpr-compliant data export"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "audit logging of all changes"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC086",
+     "triple": [
+      [
+       "Project",
+       "partner api"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "partner api steering meeting",
+       "2026-10-20"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC088",
+     "triple": [
+      [
+       "Meeting",
+       "partner api steering meeting",
+       "2025-07-08"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "replace legacy integration with an api"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC089",
+     "triple": [
+      [
+       "Meeting",
+       "document vault steering meeting",
+       "2025-02-04"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "adopt event bus as the primary datastore"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC089",
+     "triple": [
+      [
+       "Project",
+       "document vault"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "document vault steering meeting",
+       "2025-02-04"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "prompt_dev_docs": {
+  "documents_scored": 54,
+  "relations": {
+   "tp": 535,
+   "fp": 2,
+   "fn": 8,
+   "precision": 0.9963,
+   "recall": 0.9853,
+   "f1": 0.9907
+  },
+  "entities": {
+   "tp": 538,
+   "fp": 2,
+   "fn": 3,
+   "precision": 0.9963,
+   "recall": 0.9945,
+   "f1": 0.9954
+  },
+  "by_relation": {
+   "AFFECTS": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "DEPENDS_ON": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "DEVELOPED_BY": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875
+   },
+   "DISCUSSED_IN": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571
+   },
+   "GOVERNED_BY": {
+    "tp": 60,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9836,
+    "f1": 0.9917
+   },
+   "HAS_REQUIREMENT": {
+    "tp": 42,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "HAS_RISK": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "INFLUENCED_BY": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "MANAGES": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "MEMBER_OF": {
+    "tp": 72,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9863,
+    "recall": 1.0,
+    "f1": 0.9931
+   },
+   "OWNS": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "PART_OF": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "PRODUCED": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571
+   },
+   "SUPERSEDES": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "USES": {
+    "tp": 64,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "WORKS_IN": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "WORKS_ON": {
+    "tp": 114,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9828,
+    "f1": 0.9913
+   }
+  },
+  "by_document_type": {
+   "email": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "meeting_transcript": {
+    "tp": 34,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.8947,
+    "f1": 0.9444
+   },
+   "policy": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9474,
+    "f1": 0.973
+   },
+   "project_report": {
+    "tp": 349,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.9971,
+    "recall": 0.9943,
+    "f1": 0.9957
+   },
+   "roster": {
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "team_overview": {
+    "tp": 38,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9744,
+    "recall": 0.9744,
+    "f1": 0.9744
+   }
+  },
+  "by_format": {
+   "csv": {
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "docx": {
+    "tp": 143,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "html": {
+    "tp": 152,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9935,
+    "f1": 0.9967
+   },
+   "md": {
+    "tp": 64,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.9697,
+    "recall": 0.9552,
+    "f1": 0.9624
+   },
+   "pdf": {
+    "tp": 46,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "txt": {
+    "tp": 50,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.9259,
+    "f1": 0.9615
+   }
+  },
+  "temporal": {
+   "valid_from_accuracy_when_stated": 0.9821,
+   "valid_from_stated": 223,
+   "valid_to_accuracy_when_stated": 1.0,
+   "valid_to_stated": 8,
+   "open_edges_wrongly_closed": 0,
+   "open_edges": 496
+  },
+  "false_positive_kinds": {
+   "not in gold graph (hallucinated/mislinked)": 2
+  },
+  "examples": {
+   "false_positive": [
+    {
+     "doc": "DOC041",
+     "triple": [
+      [
+       "Employee",
+       "daniel menon"
+      ],
+      "MEMBER_OF",
+      [
+       "Team",
+       "risk dashboard"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC169",
+     "triple": [
+      [
+       "Technology",
+       "monitoring platform"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "singapore payments"
+      ]
+     ]
+    }
+   ],
+   "false_negative": [
+    {
+     "doc": "DOC041",
+     "triple": [
+      [
+       "Employee",
+       "daniel menon"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "risk dashboard"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC044",
+     "triple": [
+      [
+       "Employee",
+       "daniel menon"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "risk dashboard"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC090",
+     "triple": [
+      [
+       "Project",
+       "pricing optimizer"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "pricing optimizer steering meeting",
+       "2025-05-21"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC093",
+     "triple": [
+      [
+       "Project",
+       "banking application"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "banking application steering meeting",
+       "2025-01-07"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC094",
+     "triple": [
+      [
+       "Meeting",
+       "document vault steering meeting",
+       "2025-10-09"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "replace legacy integration with an api"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC119",
+     "triple": [
+      [
+       "Meeting",
+       "billing revamp steering meeting",
+       "2025-04-15"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "delay launch by one quarter"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC131",
+     "triple": [
+      [
+       "Project",
+       "compliance monitor"
+      ],
+      "GOVERNED_BY",
+      [
+       "Policy",
+       "vendor management policy"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC169",
+     "triple": [
+      [
+       "System",
+       "monitoring platform"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "singapore payments"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "heldout_docs": {
+  "documents_scored": 155,
+  "relations": {
+   "tp": 1392,
+   "fp": 8,
+   "fn": 44,
+   "precision": 0.9943,
+   "recall": 0.9694,
+   "f1": 0.9817
+  },
+  "entities": {
+   "tp": 1449,
+   "fp": 8,
+   "fn": 22,
+   "precision": 0.9945,
+   "recall": 0.985,
+   "f1": 0.9898
+  },
+  "by_relation": {
+   "AFFECTS": {
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "DEPENDS_ON": {
+    "tp": 68,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "DEVELOPED_BY": {
+    "tp": 10,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.7143,
+    "recall": 0.7143,
+    "f1": 0.7143
+   },
+   "DISCUSSED_IN": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 17,
+    "precision": 1.0,
+    "recall": 0.4688,
+    "f1": 0.6383
+   },
+   "GOVERNED_BY": {
+    "tp": 165,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.988,
+    "f1": 0.994
+   },
+   "HAS_REQUIREMENT": {
+    "tp": 126,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.9844,
+    "recall": 0.9844,
+    "f1": 0.9844
+   },
+   "HAS_RISK": {
+    "tp": 42,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9767,
+    "recall": 0.9767,
+    "f1": 0.9767
+   },
+   "INFLUENCED_BY": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "MANAGES": {
+    "tp": 104,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.972,
+    "f1": 0.9858
+   },
+   "MEMBER_OF": {
+    "tp": 152,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9935,
+    "recall": 1.0,
+    "f1": 0.9967
+   },
+   "OWNS": {
+    "tp": 93,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "PART_OF": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "PRODUCED": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1.0,
+    "recall": 0.625,
+    "f1": 0.7692
+   },
+   "SUPERSEDES": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "USES": {
+    "tp": 175,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9943,
+    "f1": 0.9972
+   },
+   "WORKS_IN": {
+    "tp": 60,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "WORKS_ON": {
+    "tp": 292,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9932,
+    "f1": 0.9966
+   }
+  },
+  "by_document_type": {
+   "email": {
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "meeting_transcript": {
+    "tp": 111,
+    "fp": 0,
+    "fn": 32,
+    "precision": 1.0,
+    "recall": 0.7762,
+    "f1": 0.874
+   },
+   "policy": {
+    "tp": 45,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9574,
+    "f1": 0.9783
+   },
+   "project_report": {
+    "tp": 955,
+    "fp": 4,
+    "fn": 6,
+    "precision": 0.9958,
+    "recall": 0.9938,
+    "f1": 0.9948
+   },
+   "roster": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "team_overview": {
+    "tp": 129,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.9699,
+    "recall": 0.9699,
+    "f1": 0.9699
+   }
+  },
+  "by_format": {
+   "csv": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "docx": {
+    "tp": 298,
+    "fp": 2,
+    "fn": 4,
+    "precision": 0.9933,
+    "recall": 0.9868,
+    "f1": 0.99
+   },
+   "html": {
+    "tp": 167,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "md": {
+    "tp": 381,
+    "fp": 5,
+    "fn": 6,
+    "precision": 0.987,
+    "recall": 0.9845,
+    "f1": 0.9858
+   },
+   "pdf": {
+    "tp": 283,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.9965,
+    "recall": 0.993,
+    "f1": 0.9947
+   },
+   "txt": {
+    "tp": 143,
+    "fp": 0,
+    "fn": 32,
+    "precision": 1.0,
+    "recall": 0.8171,
+    "f1": 0.8994
+   }
+  },
+  "temporal": {
+   "valid_from_accuracy_when_stated": 0.9363,
+   "valid_from_stated": 518,
+   "valid_to_accuracy_when_stated": 1.0,
+   "valid_to_stated": 16,
+   "open_edges_wrongly_closed": 0,
+   "open_edges": 1312
+  },
+  "false_positive_kinds": {
+   "not in gold graph (hallucinated/mislinked)": 8
+  },
+  "examples": {
+   "false_positive": [
+    {
+     "doc": "DOC015",
+     "triple": [
+      [
+       "Employee",
+       "isha reddy"
+      ],
+      "MEMBER_OF",
+      [
+       "Team",
+       "audit tracker"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_RISK",
+      [
+       "Risk",
+       "security vulnerability backlog has been identified as a risk for self-service kiosk"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "audit logging of all changes is established as a requirement for self-service kiosk"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "gdpr-compliant data export is mandated as a requirement for self-service kiosk (sk-129)"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC156",
+     "triple": [
+      [
+       "Technology",
+       "data warehouse"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "hyderabad engineering"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC161",
+     "triple": [
+      [
+       "System",
+       "notification service"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "chennai infrastructure"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC167",
+     "triple": [
+      [
+       "System",
+       "rules engine"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "london compliance"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC174",
+     "triple": [
+      [
+       "System",
+       "ledger core"
+      ],
+      "DEVELOPED_BY",
+      [
+       "Team",
+       "austin compliance"
+      ]
+     ]
+    }
+   ],
+   "false_negative": [
+    {
+     "doc": "DOC002",
+     "triple": [
+      [
+       "Employee",
+       "sneha gupta"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "customer portal"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC015",
+     "triple": [
+      [
+       "Employee",
+       "isha reddy"
+      ],
+      "WORKS_ON",
+      [
+       "Project",
+       "audit tracker"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC030",
+     "triple": [
+      [
+       "Project",
+       "treasury hub"
+      ],
+      "USES",
+      [
+       "Technology",
+       "notification service"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_RISK",
+      [
+       "Risk",
+       "security vulnerability backlog"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "gdpr-compliant data export"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC085",
+     "triple": [
+      [
+       "Project",
+       "self-service kiosk"
+      ],
+      "HAS_REQUIREMENT",
+      [
+       "Requirement",
+       "audit logging of all changes"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC086",
+     "triple": [
+      [
+       "Project",
+       "partner api"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "partner api steering meeting",
+       "2026-10-20"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC088",
+     "triple": [
+      [
+       "Meeting",
+       "partner api steering meeting",
+       "2025-07-08"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "replace legacy integration with an api"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC089",
+     "triple": [
+      [
+       "Meeting",
+       "document vault steering meeting",
+       "2025-02-04"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "adopt event bus as the primary datastore"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC089",
+     "triple": [
+      [
+       "Project",
+       "document vault"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "document vault steering meeting",
+       "2025-02-04"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC091",
+     "triple": [
+      [
+       "Project",
+       "banking application"
+      ],
+      "DISCUSSED_IN",
+      [
+       "Meeting",
+       "banking application steering meeting",
+       "2025-08-12"
+      ]
+     ]
+    },
+    {
+     "doc": "DOC091",
+     "triple": [
+      [
+       "Meeting",
+       "banking application steering meeting",
+       "2025-08-12"
+      ],
+      "PRODUCED",
+      [
+       "Decision",
+       "replace legacy integration with an api"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "llm_usage": {
+  "calls": 125,
+  "cache_hits": 167,
+  "input_tokens": 115891,
+  "output_tokens": 78549
+ }
+}

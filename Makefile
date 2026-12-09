@@ -1,4 +1,4 @@
-.PHONY: up down test schema data prose ingest
+.PHONY: up down test schema data prose ingest extract
 up:
 	docker-compose up -d
 down:
@@ -15,3 +15,5 @@ prose:
 	uv run python -m data_generation.prose_rewriter
 ingest:
 	uv run python -m backend.ingestion.ingestion_pipeline
+extract:
+	uv run python -m backend.knowledge_graph.run_extraction --split all --workers 3
