@@ -1,6 +1,6 @@
 """Run a system on a benchmark split and report retrieval, answer, citation and efficiency metrics.
 
-usage: python -m backend.evaluation.benchmark --system b1|b2 [--split dev] [--per-category N] [--limit N]
+usage: python -m backend.evaluation.benchmark --system b1|b2|b3|b4 [--classifier rule|llm] [--split dev] [--per-category N] [--limit N]
                                               [--retrieval-only] [--max-calls N] [--tag NAME]
 
 Retrieval metrics cost no LLM calls. Answer generation is budget-guarded: the number of uncached
@@ -10,7 +10,7 @@ import argparse
 import json
 import random
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -22,9 +22,10 @@ from backend.generation.answer_generator import AnswerOut, build_prompt, generat
 from backend.knowledge_graph.graph_builder import get_driver
 from backend.llm.gemini_client import GeminiClient
 from backend.llm.groq_client import GroqClient
-from backend.retrieval.baselines import GraphOnly, HybridRAG, VectorRAG
+from backend.orchestration.query_analyzer import LLMClassifier, RuleClassifier
+from backend.retrieval.baselines import AdaptiveRAG, GraphOnly, HybridRAG, VectorRAG
 
-SYSTEMS = {"b1": VectorRAG, "b2": GraphOnly, "b3": HybridRAG}
+SYSTEMS = {"b1": VectorRAG, "b2": GraphOnly, "b3": HybridRAG, "b4": AdaptiveRAG}
 
 
 def load_questions(split: str, per_category: int | None, limit: int | None, seed: int = 5) -> list[dict]:
@@ -65,13 +66,24 @@ def main():
     ap.add_argument("--max-calls", type=int, default=120)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--classifier", default="rule", choices=["rule", "llm"], help="B4 only")
     a = ap.parse_args()
     if a.split == "test":
         print("NOTE: the test split is for final evaluation only.")
 
     questions = load_questions(a.split, a.per_category, a.limit)
     driver = get_driver()
-    system = SYSTEMS[a.system](driver)
+    clf_client = None
+    if a.system == "b4":
+        clf_client = GeminiClient() if a.classifier == "llm" else None
+        classifier = LLMClassifier(clf_client) if clf_client else RuleClassifier()
+        clf_todo = sum(not classifier.is_cached(q["question"]) for q in questions) if clf_client else 0
+        print(f"classifier={a.classifier}: {clf_todo} uncached classifier calls")
+        if clf_todo > a.max_calls:
+            raise SystemExit(f"ABORT: {clf_todo} classifier calls exceed --max-calls {a.max_calls}")
+        system = AdaptiveRAG(driver, classifier)
+    else:
+        system = SYSTEMS[a.system](driver)
     world = json.loads(Path("datasets/gold_graph/world.json").read_text())
     scorer = Scorer(world)
     with driver.session() as s:
@@ -83,10 +95,11 @@ def main():
         evidences.append(ev)
         gold_triples = {scorer._gold_triple(scorer.ix.edges[tuple(k)]) for k in q["expected_edges"]}
         rec = {"question_id": q["question_id"], "category": q["category"], "subtype": q["subtype"],
-               "user_access": q["user_access"], "latency_s": ev.meta["latency_s"], "graph_queries": ev.meta["graph_queries"],
+               "user_access": q["user_access"], "prompt_tokens_est": len(build_prompt(q, ev)) // 4, "latency_s": ev.meta["latency_s"], "graph_queries": ev.meta["graph_queries"],
+               **({"strategy": ev.meta["strategy"], "query_type": ev.meta["query_type"]} if a.system == "b4" else {}),
                **retrieval_metrics(q, ev, chunks_per_doc, k=settings.retrieval_k, scorer=scorer, gold_triples=gold_triples)}
         records.append(rec)
-    keys = ["evidence_recall", "hit", "mrr", "ndcg", "precision_at_k", "edge_recall", "n_retrieved_docs"]
+    keys = ["prompt_tokens_est", "evidence_recall", "hit", "mrr", "ndcg", "precision_at_k", "edge_recall", "edge_precision", "n_retrieved_docs"]
 
     if settings.generation_provider == "groq":
         client, gen_model = GroqClient(), settings.groq_model
@@ -121,6 +134,8 @@ def main():
         if failed:
             print(f"WARNING: {failed} questions failed (see first error in records); rerun later, finished ones are cached")
     calls = client.usage.calls - usage0[0]
+    if clf_client:
+        calls += clf_client.usage.calls
     tag = f"{a.system}_{a.split}{'_' + a.tag if a.tag else ''}"
     Path("experiments/runs").mkdir(parents=True, exist_ok=True)
     Path(f"experiments/runs/{tag}.jsonl").write_text("\n".join(json.dumps(r) for r in records) + "\n")
@@ -131,8 +146,11 @@ def main():
                "by_user_access": mean_by(ok, keys, "user_access"),
                "efficiency": {"retrieval_latency_mean_s": round(statistics.mean(lat), 4), "retrieval_latency_p95_s": round(percentile(lat, .95), 4),
                               "llm_calls": calls, "input_tokens": client.usage.input_tokens - usage0[1],
+                              "classifier_input_tokens": clf_client.usage.input_tokens if clf_client else 0,
                               "output_tokens": client.usage.output_tokens - usage0[2],
                               "graph_queries_per_question": round(statistics.mean(r["graph_queries"] for r in records), 2)},
+               "route_mix": dict(Counter(f"{r['query_type']}->{r['strategy']}" for r in records)) if a.system == "b4" else None,
+               "classifier": a.classifier if a.system == "b4" else None,
                "generation_model": None if a.retrieval_only else f"{settings.generation_provider}:{gen_model}"}
     Path(f"experiments/results/{tag}.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps({"overall": summary["overall"], "efficiency": summary["efficiency"]}, indent=1))

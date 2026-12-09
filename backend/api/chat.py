@@ -11,7 +11,7 @@ router = APIRouter()
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
-    strategy: Literal["vector", "graph", "hybrid"] = "hybrid"  # adaptive routing is added in week 8
+    strategy: Literal["vector", "graph", "hybrid", "adaptive"] = "hybrid"
 
 
 @router.post("/chat")

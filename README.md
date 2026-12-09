@@ -150,7 +150,8 @@ Summary below; see [`PLAN.md`](PLAN.md) for the full revised plan and the reason
 | 1–2 | Docker/Neo4j setup, Gemini client, schema, **synthetic world + gold graph, documents, benchmark questions** | Dataset + benchmark v1 |
 | 3–5 | Ingestion, extraction, entity resolution, provenance/temporal/access properties | Knowledge graph + extraction metrics vs gold |
 | 6–7 | B1 vector RAG, B2 graph retrieval, B3 hybrid, LangGraph workflow, evaluation harness | Baselines measured on dev |
-| 8–9 | Query classifier, adaptive router (B4), evidence-guided expansion + scoring (B5) | AEG-GraphRAG, tuned on dev |
+| 8 | Query classifier (rule + LLM), adaptive router (B4), temporal as-of retrieval | B4 on dev (done) |
+| 9 | Evidence-guided expansion + scoring (B5) | AEG-GraphRAG, tuned on dev |
 | 10 | Test-set runs, ablations, latency/cost | Experimental results |
 | 11–12 | Failure analysis, React UI, paper, buffer | Research prototype + paper draft |
 
@@ -192,10 +193,24 @@ make extract                  # Gemini relation extraction with provenance (resu
 make resolve                  # entity resolution ablation + build the knowledge graph in Neo4j
 uv run python -m backend.evaluation.benchmark --system b1 --split dev --retrieval-only   # free retrieval metrics (b1 vector, b2 graph)
 uv run python -m backend.evaluation.benchmark --system b2 --split dev --per-category 8     # answer metrics on a stratified sample (LLM calls: Groq)
+uv run python -m backend.evaluation.benchmark --system b4 --classifier llm --retrieval-only  # B4 adaptive router (rule|llm classifier)
+uv run python -m backend.evaluation.classifier_eval --llm                                   # classifier accuracy vs the rule baseline
 make api                      # FastAPI on http://localhost:8000 (docs at /docs)
 make test                     # unit tests
 uv run pytest -m integration  # needs Neo4j running and a valid Gemini key
 ```
+
+## Adaptive routing (week 8)
+
+`backend/orchestration/query_analyzer.py` classifies each question as `single_hop`, `multi_hop`, `cross_document`,
+`temporal` or `aggregation` (a rule-based classifier and a cached fast-LLM classifier share one interface) and routes it:
+structural questions go to graph retrieval only, cross-document questions to hybrid, and a question with no entity the
+graph knows falls back to vector search. The route map was set from dev results (see `PLAN.md` section 7).
+Use it from the API with `"strategy": "adaptive"`.
+
+Temporal questions use as-of retrieval: a relationship counts at date *t* if `valid_from ≤ t < valid_to`. Documents rarely
+state that an assignment ended, so for time-varying relationships with no explicit end date, a later document that lists
+the entity's other relationships of that type but omits this one marks it as ended after its last confirmation.
 
 ## API (week 7)
 
@@ -205,6 +220,6 @@ curl -s localhost:8000/chat -H "Authorization: Bearer dev-internal" -H "Content-
   -d '{"question": "Which team owns Data Lake?", "strategy": "hybrid"}'
 ```
 
-`strategy` is `vector`, `graph` or `hybrid` for now (adaptive routing arrives in week 8). The user's tenant and access level are
+`strategy` is `vector`, `graph`, `hybrid` or `adaptive` (classify the question, then route it). The user's tenant and access level are
 looked up from the bearer token on the server and can never be set from the request. The `dev-public`, `dev-internal` and
 `dev-confidential` tokens are for local development only; set `API_USERS` (JSON) in `.env` to replace them.

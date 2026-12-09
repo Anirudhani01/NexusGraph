@@ -1,0 +1,70 @@
+{
+ "split": "dev",
+ "file": "datasets/benchmark/dev_paraphrased.json",
+ "n": 38,
+ "rule": {
+  "fallbacks": 0,
+  "accuracy": 0.711,
+  "per_category": {
+   "single_hop": 1.0,
+   "multi_hop": 0.25,
+   "cross_document": 0.5,
+   "temporal": 1.0,
+   "aggregation": 0.875
+  },
+  "confusion": {
+   "aggregation": {
+    "aggregation": 7,
+    "single_hop": 1
+   },
+   "cross_document": {
+    "cross_document": 4,
+    "single_hop": 3,
+    "multi_hop": 1
+   },
+   "multi_hop": {
+    "single_hop": 6,
+    "multi_hop": 2
+   },
+   "single_hop": {
+    "single_hop": 8
+   },
+   "temporal": {
+    "temporal": 6
+   }
+  },
+  "as_of_accuracy": 1.0
+ },
+ "llm": {
+  "fallbacks": 0,
+  "accuracy": 0.947,
+  "per_category": {
+   "single_hop": 1.0,
+   "multi_hop": 1.0,
+   "cross_document": 1.0,
+   "temporal": 1.0,
+   "aggregation": 0.75
+  },
+  "confusion": {
+   "aggregation": {
+    "aggregation": 6,
+    "multi_hop": 2
+   },
+   "cross_document": {
+    "cross_document": 8
+   },
+   "multi_hop": {
+    "multi_hop": 8
+   },
+   "single_hop": {
+    "single_hop": 8
+   },
+   "temporal": {
+    "temporal": 6
+   }
+  },
+  "as_of_accuracy": 1.0,
+  "llm_calls": 37,
+  "input_tokens": 9551
+ }
+}

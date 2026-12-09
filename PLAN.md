@@ -177,3 +177,40 @@ pyproject.toml
 **Benchmark bug found and fixed in week 6.** Technology-based questions had been generated for the wrong technology
 (late-binding closure). Fixed with regression tests and the benchmark regenerated (498 questions). Any number computed
 on the old benchmark is void.
+
+## 7. Execution notes (added during week 8)
+
+**Temporal as-of retrieval.** The graph holds an explicit `valid_to` on only 24 of 3,311 edges (transition emails), so a
+plain as-of filter kept relationships that had ended. Documents do carry a signal: each edge has a first and last
+observation date, and later documents list the entity's other relationships but omit the ended one. Rule: for
+`WORKS_ON/USES/MEMBER_OF/MANAGES/OWNS` edges with no `valid_to`, if the as-of date is after `last_observed` and a later
+snapshot exists for the same entity and relationship type, the edge is treated as ended. Event relationships (meetings,
+decisions) are excluded; including them cost 9 points of cross-document edge recall. Measured on all 199 dev questions with
+no LLM calls (edge precision among facts of the needed relation types): temporal 0.818 to 0.950, aggregation 0.856 to 0.976,
+multi-hop 0.466 to 0.559; edge recall unchanged except temporal 0.995 to 0.992 and aggregation 0.983 to 0.977.
+A second fix: when the question names an alias or code (e.g. "DV-117") the evidence now says which canonical entity it is;
+without it the model abstained.
+
+**Classifier (dev).** Templated dev questions: rule 0.990, LLM 0.980. On 38 reworded dev questions (Gemini rewrites that
+keep every entity and date): rule 0.711, LLM 0.947. The rules were written after seeing the question templates, so the
+templated number flatters them; the reworded set (small, n=38) is the fairer comparison. Reworded questions drift a little
+in meaning in places ("team developing X"), so treat it as a robustness probe, not a second benchmark.
+
+**Routing.** All five dev categories are about structure in the graph, so the route map sends four of them to graph only
+and cross-document to hybrid. This benchmark has no pure text-lookup questions, so it cannot show when vector retrieval
+should win; B4's saving is therefore specific to this question mix.
+
+**Dev results, 40 questions (8 per category), same Groq model, current retrieval code:**
+
+| | F1 | EM | Citation coverage | Prompt tokens (est.) |
+|---|---|---|---|---|
+| B1 vector | 0.550 | 0.45 | 0.646 | ~1667 |
+| B2 graph | 0.809 | 0.75 | 0.912 | 419 |
+| B3 hybrid | 0.857 | 0.75 | 0.873 | 1144 |
+| B4 adaptive (LLM classifier) | 0.838 | 0.78 | 0.923 | 521 |
+
+B4 is within one question of B3 at about 45% of its prompt size. On 199 dev questions retrieval is the same (evidence
+recall 0.980 for B3 and B4). n=40, so differences under about 0.05 F1 are noise.
+
+**Quota.** Gemini flash-lite also has a 15 requests/minute limit; the client now paces to 13/min. The LLM classifier
+silently fell back to rules for 21 questions when two jobs overlapped; the evaluation now counts fallbacks and warns.

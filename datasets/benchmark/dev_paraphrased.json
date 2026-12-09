@@ -1,0 +1,3539 @@
+[
+ {
+  "category": "aggregation",
+  "subtype": "owned_projects",
+  "question": "Could you tell me the total number of active projects that are currently being handled by the folks over at Chennai Compliance?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 1,
+  "expected_entities": [
+   "TEAM003"
+  ],
+  "expected_edges": [
+   [
+    "OWNS",
+    "TEAM003",
+    "PRJ016",
+    "2024-02-28"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "OWNS",
+     "TEAM003",
+     "PRJ016",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062",
+     "DOC158"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0008",
+  "original_question": "How many projects does the Chennai Compliance team currently own?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "tech_usage",
+  "question": "Could you tell me the total number of projects that are currently built with PyTorch?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 1,
+  "expected_entities": [
+   "TECH027"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ006",
+    "TECH027",
+    "2025-03-13"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ006",
+     "TECH027",
+     "2025-03-13"
+    ],
+    "docs": [
+     "DOC006"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0064",
+  "original_question": "How many projects currently use PyTorch?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "team_size",
+  "question": "Could you tell me what the current staff count is for the Self-Service Kiosk project?",
+  "user_access": "internal",
+  "answer_type": "count",
+  "answer": 2,
+  "expected_entities": [
+   "PRJ029"
+  ],
+  "expected_edges": [
+   [
+    "WORKS_ON",
+    "EMP065",
+    "PRJ029",
+    "2024-12-20"
+   ],
+   [
+    "WORKS_ON",
+    "EMP008",
+    "PRJ029",
+    "2026-01-01"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP065",
+     "PRJ029",
+     "2024-12-20"
+    ],
+    "docs": [
+     "DOC029",
+     "DOC084",
+     "DOC085"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP008",
+     "PRJ029",
+     "2026-01-01"
+    ],
+    "docs": [
+     "DOC029",
+     "DOC085"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0042",
+  "original_question": "How many employees currently work on Self-Service Kiosk?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "active_dependents",
+  "question": "Could you tell me the total number of ongoing projects that currently rely on the Payment Switch?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 2,
+  "expected_entities": [
+   "PRJ009",
+   "PRJ028",
+   "SYS006"
+  ],
+  "expected_edges": [
+   [
+    "DEPENDS_ON",
+    "PRJ009",
+    "SYS006",
+    "2025-04-16"
+   ],
+   [
+    "DEPENDS_ON",
+    "PRJ028",
+    "SYS006",
+    "2024-02-19"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "DEPENDS_ON",
+     "PRJ009",
+     "SYS006",
+     "2025-04-16"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "DEPENDS_ON",
+     "PRJ028",
+     "SYS006",
+     "2024-02-19"
+    ],
+    "docs": [
+     "DOC028",
+     "DOC082",
+     "DOC083"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0006",
+  "original_question": "How many active projects depend on the Payment Switch?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "team_size",
+  "question": "Could you tell me what the current headcount is for the team developing Audit Tracker?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 6,
+  "expected_entities": [
+   "PRJ015"
+  ],
+  "expected_edges": [
+   [
+    "WORKS_ON",
+    "EMP037",
+    "PRJ015",
+    "2025-09-27"
+   ],
+   [
+    "WORKS_ON",
+    "EMP046",
+    "PRJ015",
+    "2026-03-01"
+   ],
+   [
+    "WORKS_ON",
+    "EMP062",
+    "PRJ015",
+    "2024-12-09"
+   ],
+   [
+    "WORKS_ON",
+    "EMP042",
+    "PRJ015",
+    "2024-12-05"
+   ],
+   [
+    "WORKS_ON",
+    "EMP022",
+    "PRJ015",
+    "2025-03-19"
+   ],
+   [
+    "WORKS_ON",
+    "EMP100",
+    "PRJ015",
+    "2025-08-10"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP037",
+     "PRJ015",
+     "2025-09-27"
+    ],
+    "docs": [
+     "DOC015",
+     "DOC061"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP046",
+     "PRJ015",
+     "2026-03-01"
+    ],
+    "docs": [
+     "DOC015"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP062",
+     "PRJ015",
+     "2024-12-09"
+    ],
+    "docs": [
+     "DOC015",
+     "DOC061"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP042",
+     "PRJ015",
+     "2024-12-05"
+    ],
+    "docs": [
+     "DOC015",
+     "DOC061"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP022",
+     "PRJ015",
+     "2025-03-19"
+    ],
+    "docs": [
+     "DOC015",
+     "DOC061"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP100",
+     "PRJ015",
+     "2025-08-10"
+    ],
+    "docs": [
+     "DOC015",
+     "DOC061"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0023",
+  "original_question": "How many employees currently work on Audit Tracker?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "team_size",
+  "question": "Could you tell me what the total headcount is for the team that's currently handling Analytics Warehouse?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 4,
+  "expected_entities": [
+   "PRJ028"
+  ],
+  "expected_edges": [
+   [
+    "WORKS_ON",
+    "EMP052",
+    "PRJ028",
+    "2025-12-26"
+   ],
+   [
+    "WORKS_ON",
+    "EMP070",
+    "PRJ028",
+    "2025-04-17"
+   ],
+   [
+    "WORKS_ON",
+    "EMP028",
+    "PRJ028",
+    "2024-04-21"
+   ],
+   [
+    "WORKS_ON",
+    "EMP048",
+    "PRJ028",
+    "2025-10-16"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP052",
+     "PRJ028",
+     "2025-12-26"
+    ],
+    "docs": [
+     "DOC028"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP070",
+     "PRJ028",
+     "2025-04-17"
+    ],
+    "docs": [
+     "DOC028"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP028",
+     "PRJ028",
+     "2024-04-21"
+    ],
+    "docs": [
+     "DOC028",
+     "DOC082",
+     "DOC083"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP048",
+     "PRJ028",
+     "2025-10-16"
+    ],
+    "docs": [
+     "DOC028"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0022",
+  "original_question": "How many employees currently work on Analytics Warehouse?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "tech_usage",
+  "question": "Could you tell me the total number of active projects that are currently implemented with gRPC?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 1,
+  "expected_entities": [
+   "TECH015"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ021",
+    "TECH015",
+    "2024-12-01"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ021",
+     "TECH015",
+     "2024-12-01"
+    ],
+    "docs": [
+     "DOC021",
+     "DOC070"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0072",
+  "original_question": "How many projects currently use gRPC?"
+ },
+ {
+  "category": "aggregation",
+  "subtype": "tech_usage",
+  "question": "Could you tell me the total count of ongoing initiatives that have integrated Payment Gateway?",
+  "user_access": "confidential",
+  "answer_type": "count",
+  "answer": 2,
+  "expected_entities": [
+   "TECH041"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ009",
+    "TECH041",
+    "2025-04-16"
+   ],
+   [
+    "USES",
+    "PRJ010",
+    "TECH041",
+    "2024-04-02"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ009",
+     "TECH041",
+     "2025-04-16"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ010",
+     "TECH041",
+     "2024-04-02"
+    ],
+    "docs": [
+     "DOC010",
+     "DOC051",
+     "DOC052"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0063",
+  "original_question": "How many projects currently use Payment Gateway?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "meetings_for_policy",
+  "question": "Can you tell me which specific meetings actually brought up projects that fall under the rules of the Procurement Policy?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Contract Manager steering meeting (2025-03-24)"
+  ],
+  "expected_entities": [
+   "MTG014",
+   "POL020",
+   "PRJ010",
+   "PRJ027"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ010",
+    "POL020",
+    "2024-04-02"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ027",
+    "POL020",
+    "2025-07-08"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ027",
+    "MTG014",
+    "2025-03-24"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ010",
+     "POL020",
+     "2024-04-02"
+    ],
+    "docs": [
+     "DOC010",
+     "DOC051",
+     "DOC052",
+     "DOC145"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ027",
+     "POL020",
+     "2025-07-08"
+    ],
+    "docs": [
+     "DOC027",
+     "DOC080",
+     "DOC081",
+     "DOC145"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ027",
+     "MTG014",
+     "2025-03-24"
+    ],
+    "docs": [
+     "DOC099"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0104",
+  "original_question": "Which meetings discussed projects governed by the Procurement Policy?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "projects_via_decisions",
+  "question": "Could you tell me about the specific initiatives that ended up being impacted by choices guided by the Procurement Policy?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Banking Application"
+  ],
+  "expected_entities": [
+   "DEC006",
+   "POL020",
+   "PRJ001"
+  ],
+  "expected_edges": [
+   [
+    "INFLUENCED_BY",
+    "DEC006",
+    "POL020",
+    "2025-08-12"
+   ],
+   [
+    "AFFECTS",
+    "DEC006",
+    "PRJ001",
+    "2025-08-12"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "INFLUENCED_BY",
+     "DEC006",
+     "POL020",
+     "2025-08-12"
+    ],
+    "docs": [
+     "DOC091"
+    ]
+   },
+   {
+    "edge": [
+     "AFFECTS",
+     "DEC006",
+     "PRJ001",
+     "2025-08-12"
+    ],
+    "docs": [
+     "DOC091"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0116",
+  "original_question": "Which projects were affected by decisions influenced by the Procurement Policy?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "meetings_for_policy",
+  "question": "Can you tell me which specific sessions or gatherings involved talking about initiatives that fall under the Password Policy?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Contract Manager steering meeting (2025-03-24)",
+   "Document Vault steering meeting (2025-02-04)",
+   "Document Vault steering meeting (2025-06-02)",
+   "Document Vault steering meeting (2025-10-09)",
+   "Identity Hub steering meeting (2025-01-31)",
+   "Identity Hub steering meeting (2026-01-30)",
+   "Identity Hub steering meeting (2026-09-12)"
+  ],
+  "expected_entities": [
+   "MTG004",
+   "MTG009",
+   "MTG011",
+   "MTG014",
+   "MTG026",
+   "MTG027",
+   "MTG037",
+   "POL014",
+   "PRJ005",
+   "PRJ007",
+   "PRJ011",
+   "PRJ017",
+   "PRJ027"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ005",
+    "POL014",
+    "2025-02-15"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ007",
+    "POL014",
+    "2025-07-23"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ011",
+    "POL014",
+    "2025-02-05"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ017",
+    "POL014",
+    "2024-03-30"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ027",
+    "POL014",
+    "2025-07-08"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ011",
+    "MTG026",
+    "2026-09-12"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ011",
+    "MTG027",
+    "2025-01-31"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ011",
+    "MTG037",
+    "2026-01-30"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ017",
+    "MTG004",
+    "2025-02-04"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ017",
+    "MTG009",
+    "2025-10-09"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ017",
+    "MTG011",
+    "2025-06-02"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ027",
+    "MTG014",
+    "2025-03-24"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ005",
+     "POL014",
+     "2025-02-15"
+    ],
+    "docs": [
+     "DOC005",
+     "DOC139"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ007",
+     "POL014",
+     "2025-07-23"
+    ],
+    "docs": [
+     "DOC007",
+     "DOC040",
+     "DOC041",
+     "DOC042",
+     "DOC043",
+     "DOC044",
+     "DOC139"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ011",
+     "POL014",
+     "2025-02-05"
+    ],
+    "docs": [
+     "DOC011",
+     "DOC053",
+     "DOC054",
+     "DOC055",
+     "DOC139"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ017",
+     "POL014",
+     "2024-03-30"
+    ],
+    "docs": [
+     "DOC017",
+     "DOC063",
+     "DOC064",
+     "DOC139"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ027",
+     "POL014",
+     "2025-07-08"
+    ],
+    "docs": [
+     "DOC027",
+     "DOC080",
+     "DOC081",
+     "DOC139"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ011",
+     "MTG026",
+     "2026-09-12"
+    ],
+    "docs": [
+     "DOC111"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ011",
+     "MTG027",
+     "2025-01-31"
+    ],
+    "docs": [
+     "DOC112"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ011",
+     "MTG037",
+     "2026-01-30"
+    ],
+    "docs": [
+     "DOC122"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ017",
+     "MTG004",
+     "2025-02-04"
+    ],
+    "docs": [
+     "DOC089"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ017",
+     "MTG009",
+     "2025-10-09"
+    ],
+    "docs": [
+     "DOC094"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ017",
+     "MTG011",
+     "2025-06-02"
+    ],
+    "docs": [
+     "DOC096"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ027",
+     "MTG014",
+     "2025-03-24"
+    ],
+    "docs": [
+     "DOC099"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0102",
+  "original_question": "Which meetings discussed projects governed by the Password Policy?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "meetings_for_policy",
+  "question": "Could you tell me in which specific meetings they happened to talk about projects that fall under the rules of the Expense Policy?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Notification Center steering meeting (2025-03-29)",
+   "Notification Center steering meeting (2026-03-19)",
+   "Observability Stack steering meeting (2025-12-27)",
+   "Observability Stack steering meeting (2026-10-12)"
+  ],
+  "expected_entities": [
+   "MTG002",
+   "MTG029",
+   "MTG030",
+   "MTG032",
+   "POL027",
+   "PRJ013",
+   "PRJ026"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ013",
+    "POL027",
+    "2024-04-11"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ026",
+    "POL027",
+    "2024-06-05"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ013",
+    "MTG029",
+    "2026-03-19"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ013",
+    "MTG030",
+    "2025-03-29"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ026",
+    "MTG002",
+    "2025-12-27"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ026",
+    "MTG032",
+    "2026-10-12"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ013",
+     "POL027",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC013",
+     "DOC058",
+     "DOC152"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ026",
+     "POL027",
+     "2024-06-05"
+    ],
+    "docs": [
+     "DOC026",
+     "DOC075",
+     "DOC076",
+     "DOC077",
+     "DOC078",
+     "DOC079",
+     "DOC152"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ013",
+     "MTG029",
+     "2026-03-19"
+    ],
+    "docs": [
+     "DOC114"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ013",
+     "MTG030",
+     "2025-03-29"
+    ],
+    "docs": [
+     "DOC115"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ026",
+     "MTG002",
+     "2025-12-27"
+    ],
+    "docs": [
+     "DOC087"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ026",
+     "MTG032",
+     "2026-10-12"
+    ],
+    "docs": [
+     "DOC117"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0098",
+  "original_question": "Which meetings discussed projects governed by the Expense Policy?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "meetings_for_policy",
+  "question": "Can you point me toward the specific gatherings where they went over initiatives managed under the Code Review Standard?",
+  "user_access": "internal",
+  "answer_type": "set",
+  "answer": [
+   "Analytics Warehouse steering meeting (2025-04-08)",
+   "Analytics Warehouse steering meeting (2026-03-21)",
+   "Analytics Warehouse steering meeting (2026-08-04)",
+   "Billing Revamp steering meeting (2025-04-15)",
+   "Billing Revamp steering meeting (2025-12-29)",
+   "Partner API steering meeting (2025-05-30)",
+   "Partner API steering meeting (2025-07-08)",
+   "Partner API steering meeting (2026-10-20)"
+  ],
+  "expected_entities": [
+   "MTG001",
+   "MTG003",
+   "MTG012",
+   "MTG017",
+   "MTG018",
+   "MTG019",
+   "MTG034",
+   "MTG040",
+   "POL010",
+   "PRJ008",
+   "PRJ009",
+   "PRJ016",
+   "PRJ028"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ008",
+    "POL010",
+    "2025-08-30"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ009",
+    "POL010",
+    "2025-04-16"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ016",
+    "POL010",
+    "2024-02-28"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ028",
+    "POL010",
+    "2024-02-19"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ009",
+    "MTG012",
+    "2025-12-29"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ009",
+    "MTG034",
+    "2025-04-15"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ016",
+    "MTG001",
+    "2026-10-20"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ016",
+    "MTG003",
+    "2025-07-08"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ016",
+    "MTG040",
+    "2025-05-30"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ028",
+    "MTG017",
+    "2026-03-21"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ028",
+    "MTG018",
+    "2025-04-08"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ028",
+    "MTG019",
+    "2026-08-04"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ008",
+     "POL010",
+     "2025-08-30"
+    ],
+    "docs": [
+     "DOC008",
+     "DOC045",
+     "DOC046",
+     "DOC047",
+     "DOC048",
+     "DOC135"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ009",
+     "POL010",
+     "2025-04-16"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050",
+     "DOC135"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ016",
+     "POL010",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062",
+     "DOC135"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ028",
+     "POL010",
+     "2024-02-19"
+    ],
+    "docs": [
+     "DOC028",
+     "DOC082",
+     "DOC083",
+     "DOC135"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ009",
+     "MTG012",
+     "2025-12-29"
+    ],
+    "docs": [
+     "DOC097"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ009",
+     "MTG034",
+     "2025-04-15"
+    ],
+    "docs": [
+     "DOC119"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ016",
+     "MTG001",
+     "2026-10-20"
+    ],
+    "docs": [
+     "DOC086"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ016",
+     "MTG003",
+     "2025-07-08"
+    ],
+    "docs": [
+     "DOC088"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ016",
+     "MTG040",
+     "2025-05-30"
+    ],
+    "docs": [
+     "DOC125"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ028",
+     "MTG017",
+     "2026-03-21"
+    ],
+    "docs": [
+     "DOC102"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ028",
+     "MTG018",
+     "2025-04-08"
+    ],
+    "docs": [
+     "DOC103"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ028",
+     "MTG019",
+     "2026-08-04"
+    ],
+    "docs": [
+     "DOC104"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0094",
+  "original_question": "Which meetings discussed projects governed by the Code Review Standard?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "meetings_for_policy",
+  "question": "Could you tell me in which specific meetings they happened to talk about projects that fall under the rules of the Expense Policy?",
+  "user_access": "internal",
+  "answer_type": "set",
+  "answer": [
+   "Notification Center steering meeting (2025-03-29)",
+   "Notification Center steering meeting (2026-03-19)"
+  ],
+  "expected_entities": [
+   "MTG029",
+   "MTG030",
+   "POL027",
+   "PRJ013"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ013",
+    "POL027",
+    "2024-04-11"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ013",
+    "MTG029",
+    "2026-03-19"
+   ],
+   [
+    "DISCUSSED_IN",
+    "PRJ013",
+    "MTG030",
+    "2025-03-29"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ013",
+     "POL027",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC013",
+     "DOC058",
+     "DOC152"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ013",
+     "MTG029",
+     "2026-03-19"
+    ],
+    "docs": [
+     "DOC114"
+    ]
+   },
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ013",
+     "MTG030",
+     "2025-03-29"
+    ],
+    "docs": [
+     "DOC115"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0099",
+  "original_question": "Which meetings discussed projects governed by the Expense Policy?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "decisions_for_project",
+  "question": "Could you tell me what final outcomes or choices came out of the recent discussions regarding Data Lake?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Adopt Prometheus as the primary datastore"
+  ],
+  "expected_entities": [
+   "DEC033",
+   "MTG033",
+   "PRJ004"
+  ],
+  "expected_edges": [
+   [
+    "DISCUSSED_IN",
+    "PRJ004",
+    "MTG033",
+    "2025-04-04"
+   ],
+   [
+    "PRODUCED",
+    "MTG033",
+    "DEC033",
+    "2025-04-04"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "DISCUSSED_IN",
+     "PRJ004",
+     "MTG033",
+     "2025-04-04"
+    ],
+    "docs": [
+     "DOC118"
+    ]
+   },
+   {
+    "edge": [
+     "PRODUCED",
+     "MTG033",
+     "DEC033",
+     "2025-04-04"
+    ],
+    "docs": [
+     "DOC118"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0080",
+  "original_question": "What decisions were produced by meetings about Data Lake?"
+ },
+ {
+  "category": "cross_document",
+  "subtype": "teams_via_decisions",
+  "question": "Could you tell me which specific departments are in charge of initiatives that are being impacted by choices stemming from the Remote Work Policy?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "London Infrastructure"
+  ],
+  "expected_entities": [
+   "DEC039",
+   "POL009",
+   "TEAM017"
+  ],
+  "expected_edges": [
+   [
+    "INFLUENCED_BY",
+    "DEC039",
+    "POL009",
+    "2026-01-25"
+   ],
+   [
+    "AFFECTS",
+    "DEC039",
+    "PRJ022",
+    "2026-01-25"
+   ],
+   [
+    "OWNS",
+    "TEAM017",
+    "PRJ022",
+    "2025-02-24"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "INFLUENCED_BY",
+     "DEC039",
+     "POL009",
+     "2026-01-25"
+    ],
+    "docs": [
+     "DOC124"
+    ]
+   },
+   {
+    "edge": [
+     "AFFECTS",
+     "DEC039",
+     "PRJ022",
+     "2026-01-25"
+    ],
+    "docs": [
+     "DOC124"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM017",
+     "PRJ022",
+     "2025-02-24"
+    ],
+    "docs": [
+     "DOC022",
+     "DOC071",
+     "DOC172"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0130",
+  "original_question": "Which teams own projects affected by decisions influenced by the Remote Work Policy?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "managers_using_tech",
+  "question": "Could you tell me who is currently in charge of overseeing the various initiatives that rely on Node.js?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Diya Patel",
+   "Emma Reddy",
+   "Mia Pillai",
+   "Noah Nair",
+   "Riya Rao"
+  ],
+  "expected_entities": [
+   "EMP034",
+   "EMP046",
+   "EMP061",
+   "EMP074",
+   "EMP091",
+   "PRJ005",
+   "PRJ014",
+   "PRJ017",
+   "PRJ025",
+   "PRJ027",
+   "TECH030"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ005",
+    "TECH030",
+    "2025-02-15"
+   ],
+   [
+    "USES",
+    "PRJ014",
+    "TECH030",
+    "2024-01-02"
+   ],
+   [
+    "USES",
+    "PRJ017",
+    "TECH030",
+    "2024-03-30"
+   ],
+   [
+    "USES",
+    "PRJ025",
+    "TECH030",
+    "2024-09-20"
+   ],
+   [
+    "USES",
+    "PRJ027",
+    "TECH030",
+    "2025-07-08"
+   ],
+   [
+    "MANAGES",
+    "EMP034",
+    "PRJ005",
+    "2025-02-15"
+   ],
+   [
+    "MANAGES",
+    "EMP074",
+    "PRJ014",
+    "2025-09-21"
+   ],
+   [
+    "MANAGES",
+    "EMP091",
+    "PRJ017",
+    "2024-03-30"
+   ],
+   [
+    "MANAGES",
+    "EMP046",
+    "PRJ025",
+    "2024-09-20"
+   ],
+   [
+    "MANAGES",
+    "EMP061",
+    "PRJ027",
+    "2025-07-08"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ005",
+     "TECH030",
+     "2025-02-15"
+    ],
+    "docs": [
+     "DOC005"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ014",
+     "TECH030",
+     "2024-01-02"
+    ],
+    "docs": [
+     "DOC014",
+     "DOC059",
+     "DOC060"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ017",
+     "TECH030",
+     "2024-03-30"
+    ],
+    "docs": [
+     "DOC017",
+     "DOC063",
+     "DOC064"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ025",
+     "TECH030",
+     "2024-09-20"
+    ],
+    "docs": [
+     "DOC025",
+     "DOC073",
+     "DOC074"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ027",
+     "TECH030",
+     "2025-07-08"
+    ],
+    "docs": [
+     "DOC027",
+     "DOC080",
+     "DOC081"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP034",
+     "PRJ005",
+     "2025-02-15"
+    ],
+    "docs": [
+     "DOC005"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP074",
+     "PRJ014",
+     "2025-09-21"
+    ],
+    "docs": [
+     "DOC014",
+     "DOC060",
+     "DOC182"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP091",
+     "PRJ017",
+     "2024-03-30"
+    ],
+    "docs": [
+     "DOC017",
+     "DOC063",
+     "DOC064",
+     "DOC089",
+     "DOC094",
+     "DOC096"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP046",
+     "PRJ025",
+     "2024-09-20"
+    ],
+    "docs": [
+     "DOC025",
+     "DOC073",
+     "DOC074",
+     "DOC107"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP061",
+     "PRJ027",
+     "2025-07-08"
+    ],
+    "docs": [
+     "DOC027",
+     "DOC080",
+     "DOC081"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0178",
+  "original_question": "Who manages the projects that use Node.js?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "teams_using_tech",
+  "question": "Could you tell me which specific departments are currently in charge of initiatives utilizing Terraform?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "London Compliance",
+   "London Platform"
+  ],
+  "expected_entities": [
+   "PRJ007",
+   "PRJ009",
+   "PRJ012",
+   "TEAM008",
+   "TEAM012",
+   "TECH010"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ007",
+    "TECH010",
+    "2025-07-23"
+   ],
+   [
+    "USES",
+    "PRJ009",
+    "TECH010",
+    "2025-04-16"
+   ],
+   [
+    "USES",
+    "PRJ012",
+    "TECH010",
+    "2025-04-04"
+   ],
+   [
+    "OWNS",
+    "TEAM012",
+    "PRJ007",
+    "2026-03-16"
+   ],
+   [
+    "OWNS",
+    "TEAM012",
+    "PRJ009",
+    "2025-11-16"
+   ],
+   [
+    "OWNS",
+    "TEAM008",
+    "PRJ012",
+    "2025-04-04"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ007",
+     "TECH010",
+     "2025-07-23"
+    ],
+    "docs": [
+     "DOC007",
+     "DOC040",
+     "DOC041",
+     "DOC042",
+     "DOC043",
+     "DOC044"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ009",
+     "TECH010",
+     "2025-04-16"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ012",
+     "TECH010",
+     "2025-04-04"
+    ],
+    "docs": [
+     "DOC012",
+     "DOC056",
+     "DOC057"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM012",
+     "PRJ007",
+     "2026-03-16"
+    ],
+    "docs": [
+     "DOC007",
+     "DOC043",
+     "DOC044",
+     "DOC167",
+     "DOC176"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM012",
+     "PRJ009",
+     "2025-11-16"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC050",
+     "DOC167",
+     "DOC177"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM008",
+     "PRJ012",
+     "2025-04-04"
+    ],
+    "docs": [
+     "DOC012",
+     "DOC056",
+     "DOC057",
+     "DOC163"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0258",
+  "original_question": "Which teams own projects that use Terraform?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "teams_using_tech",
+  "question": "Could you tell me which specific departments are in charge of the applications that rely on RabbitMQ?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Bengaluru Analytics",
+   "Chennai Compliance",
+   "Chennai Platform",
+   "London Platform"
+  ],
+  "expected_entities": [
+   "PRJ011",
+   "PRJ014",
+   "PRJ016",
+   "PRJ028",
+   "TEAM003",
+   "TEAM005",
+   "TEAM008",
+   "TEAM020",
+   "TECH012"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ011",
+    "TECH012",
+    "2025-02-05"
+   ],
+   [
+    "USES",
+    "PRJ014",
+    "TECH012",
+    "2024-01-02"
+   ],
+   [
+    "USES",
+    "PRJ016",
+    "TECH012",
+    "2024-02-28"
+   ],
+   [
+    "USES",
+    "PRJ028",
+    "TECH012",
+    "2024-02-19"
+   ],
+   [
+    "OWNS",
+    "TEAM005",
+    "PRJ011",
+    "2025-02-05"
+   ],
+   [
+    "OWNS",
+    "TEAM020",
+    "PRJ014",
+    "2024-01-02"
+   ],
+   [
+    "OWNS",
+    "TEAM003",
+    "PRJ016",
+    "2024-02-28"
+   ],
+   [
+    "OWNS",
+    "TEAM008",
+    "PRJ028",
+    "2024-02-19"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ011",
+     "TECH012",
+     "2025-02-05"
+    ],
+    "docs": [
+     "DOC011",
+     "DOC053",
+     "DOC054",
+     "DOC055"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ014",
+     "TECH012",
+     "2024-01-02"
+    ],
+    "docs": [
+     "DOC014",
+     "DOC059",
+     "DOC060"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ016",
+     "TECH012",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ028",
+     "TECH012",
+     "2024-02-19"
+    ],
+    "docs": [
+     "DOC028",
+     "DOC082",
+     "DOC083"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM005",
+     "PRJ011",
+     "2025-02-05"
+    ],
+    "docs": [
+     "DOC011",
+     "DOC053",
+     "DOC054",
+     "DOC055",
+     "DOC160"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM020",
+     "PRJ014",
+     "2024-01-02"
+    ],
+    "docs": [
+     "DOC014",
+     "DOC059",
+     "DOC060",
+     "DOC175"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM003",
+     "PRJ016",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062",
+     "DOC158"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM008",
+     "PRJ028",
+     "2024-02-19"
+    ],
+    "docs": [
+     "DOC028",
+     "DOC082",
+     "DOC083",
+     "DOC163"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0254",
+  "original_question": "Which teams own projects that use RabbitMQ?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "policies_for_tech",
+  "question": "Could you tell me what specific guidelines apply to any initiatives utilizing gRPC?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Data Retention Policy",
+   "Leave Policy",
+   "Mobile Device Policy"
+  ],
+  "expected_entities": [
+   "POL002",
+   "POL008",
+   "POL019",
+   "PRJ021",
+   "TECH015"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ021",
+    "TECH015",
+    "2024-12-01"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ021",
+    "POL008",
+    "2024-12-01"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ021",
+    "POL002",
+    "2024-12-01"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ021",
+    "POL019",
+    "2024-12-01"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ021",
+     "TECH015",
+     "2024-12-01"
+    ],
+    "docs": [
+     "DOC021",
+     "DOC070"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ021",
+     "POL008",
+     "2024-12-01"
+    ],
+    "docs": [
+     "DOC021",
+     "DOC070",
+     "DOC133"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ021",
+     "POL002",
+     "2024-12-01"
+    ],
+    "docs": [
+     "DOC021",
+     "DOC070",
+     "DOC127"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ021",
+     "POL019",
+     "2024-12-01"
+    ],
+    "docs": [
+     "DOC021",
+     "DOC070",
+     "DOC144"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0231",
+  "original_question": "Which policies govern the projects that use gRPC?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "teams_using_tech",
+  "question": "Could you tell me which specific departments are currently in charge of the projects that rely on MongoDB?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Pune Platform"
+  ],
+  "expected_entities": [
+   "PRJ020",
+   "TEAM010",
+   "TECH013"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ020",
+    "TECH013",
+    "2025-04-26"
+   ],
+   [
+    "OWNS",
+    "TEAM010",
+    "PRJ020",
+    "2025-04-26"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ020",
+     "TECH013",
+     "2025-04-26"
+    ],
+    "docs": [
+     "DOC020",
+     "DOC069"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM010",
+     "PRJ020",
+     "2025-04-26"
+    ],
+    "docs": [
+     "DOC020",
+     "DOC069",
+     "DOC165"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0248",
+  "original_question": "Which teams own projects that use MongoDB?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "managers_using_tech",
+  "question": "Could you tell me who's currently in charge of overseeing all the various initiatives that rely on FastAPI?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Chloe Rao",
+   "Riya Rao",
+   "Sneha Singh"
+  ],
+  "expected_entities": [
+   "EMP031",
+   "EMP046",
+   "EMP051",
+   "PRJ004",
+   "PRJ006",
+   "PRJ013",
+   "PRJ025",
+   "TECH008"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ004",
+    "TECH008",
+    "2024-08-26"
+   ],
+   [
+    "USES",
+    "PRJ006",
+    "TECH008",
+    "2025-03-13"
+   ],
+   [
+    "USES",
+    "PRJ013",
+    "TECH008",
+    "2024-04-11"
+   ],
+   [
+    "USES",
+    "PRJ025",
+    "TECH008",
+    "2024-09-20"
+   ],
+   [
+    "MANAGES",
+    "EMP051",
+    "PRJ004",
+    "2024-08-26"
+   ],
+   [
+    "MANAGES",
+    "EMP031",
+    "PRJ006",
+    "2025-03-13"
+   ],
+   [
+    "MANAGES",
+    "EMP051",
+    "PRJ013",
+    "2024-04-11"
+   ],
+   [
+    "MANAGES",
+    "EMP046",
+    "PRJ025",
+    "2024-09-20"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ004",
+     "TECH008",
+     "2024-08-26"
+    ],
+    "docs": [
+     "DOC004",
+     "DOC038",
+     "DOC039"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ006",
+     "TECH008",
+     "2025-03-13"
+    ],
+    "docs": [
+     "DOC006"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ013",
+     "TECH008",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC013",
+     "DOC058"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ025",
+     "TECH008",
+     "2024-09-20"
+    ],
+    "docs": [
+     "DOC025",
+     "DOC073",
+     "DOC074"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP051",
+     "PRJ004",
+     "2024-08-26"
+    ],
+    "docs": [
+     "DOC004",
+     "DOC038",
+     "DOC039",
+     "DOC118"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP031",
+     "PRJ006",
+     "2025-03-13"
+    ],
+    "docs": [
+     "DOC006",
+     "DOC106"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP051",
+     "PRJ013",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC013",
+     "DOC058",
+     "DOC114",
+     "DOC115"
+    ]
+   },
+   {
+    "edge": [
+     "MANAGES",
+     "EMP046",
+     "PRJ025",
+     "2024-09-20"
+    ],
+    "docs": [
+     "DOC025",
+     "DOC073",
+     "DOC074",
+     "DOC107"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0170",
+  "original_question": "Who manages the projects that use FastAPI?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "employees_using_tech",
+  "question": "Could you tell me the names of the staff members who are presently assigned to projects utilizing OAuth Server?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Chloe Rao",
+   "Karthik Naidu",
+   "Mia Pillai",
+   "Vikram Verma"
+  ],
+  "expected_entities": [
+   "EMP021",
+   "EMP051",
+   "EMP061",
+   "EMP085",
+   "PRJ001",
+   "TECH024"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ001",
+    "TECH024",
+    "2024-10-29"
+   ],
+   [
+    "WORKS_ON",
+    "EMP061",
+    "PRJ001",
+    "2025-10-11"
+   ],
+   [
+    "WORKS_ON",
+    "EMP085",
+    "PRJ001",
+    "2025-11-25"
+   ],
+   [
+    "WORKS_ON",
+    "EMP021",
+    "PRJ001",
+    "2026-01-01"
+   ],
+   [
+    "WORKS_ON",
+    "EMP051",
+    "PRJ001",
+    "2025-04-05"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ001",
+     "TECH024",
+     "2024-10-29"
+    ],
+    "docs": [
+     "DOC001",
+     "DOC031",
+     "DOC032"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP061",
+     "PRJ001",
+     "2025-10-11"
+    ],
+    "docs": [
+     "DOC001",
+     "DOC031",
+     "DOC032"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP085",
+     "PRJ001",
+     "2025-11-25"
+    ],
+    "docs": [
+     "DOC001",
+     "DOC032"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP021",
+     "PRJ001",
+     "2026-01-01"
+    ],
+    "docs": [
+     "DOC001",
+     "DOC032"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP051",
+     "PRJ001",
+     "2025-04-05"
+    ],
+    "docs": [
+     "DOC001",
+     "DOC031",
+     "DOC032"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0152",
+  "original_question": "Which employees currently work on projects that use OAuth Server?"
+ },
+ {
+  "category": "multi_hop",
+  "subtype": "teams_using_tech",
+  "question": "Could you tell me which specific departments are in charge of the initiatives that rely on PyTorch?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Hyderabad Infrastructure"
+  ],
+  "expected_entities": [
+   "PRJ006",
+   "TEAM011",
+   "TECH027"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ006",
+    "TECH027",
+    "2025-03-13"
+   ],
+   [
+    "OWNS",
+    "TEAM011",
+    "PRJ006",
+    "2025-03-13"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ006",
+     "TECH027",
+     "2025-03-13"
+    ],
+    "docs": [
+     "DOC006"
+    ]
+   },
+   {
+    "edge": [
+     "OWNS",
+     "TEAM011",
+     "PRJ006",
+     "2025-03-13"
+    ],
+    "docs": [
+     "DOC006",
+     "DOC166"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0253",
+  "original_question": "Which teams own projects that use PyTorch?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "department",
+  "question": "Could you tell me what organizational division the Bengaluru Infrastructure group is part of?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Data Science"
+  ],
+  "expected_entities": [
+   "DEP007",
+   "TEAM007"
+  ],
+  "expected_edges": [
+   [
+    "PART_OF",
+    "TEAM007",
+    "DEP007",
+    "2024-01-01"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "PART_OF",
+     "TEAM007",
+     "DEP007",
+     "2024-01-01"
+    ],
+    "docs": [
+     "DOC162"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0264",
+  "original_question": "Which department does the Bengaluru Infrastructure team belong to?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "technologies",
+  "question": "Could you tell me a bit about the underlying tech stack that Partner API relies on?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "ClickHouse",
+   "Keycloak",
+   "RabbitMQ",
+   "Rust Toolkit"
+  ],
+  "expected_entities": [
+   "PRJ016",
+   "TECH012",
+   "TECH025",
+   "TECH032",
+   "TECH034"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ016",
+    "TECH012",
+    "2024-02-28"
+   ],
+   [
+    "USES",
+    "PRJ016",
+    "TECH032",
+    "2024-02-28"
+   ],
+   [
+    "USES",
+    "PRJ016",
+    "TECH034",
+    "2024-02-28"
+   ],
+   [
+    "USES",
+    "PRJ016",
+    "TECH025",
+    "2024-02-28"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ016",
+     "TECH012",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ016",
+     "TECH032",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ016",
+     "TECH034",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ016",
+     "TECH025",
+     "2024-02-28"
+    ],
+    "docs": [
+     "DOC016",
+     "DOC062"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0355",
+  "original_question": "Which technologies does Partner API use?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "policies",
+  "question": "Could you tell me what specific policies apply to Onboarding Suite?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Acceptable Use Policy",
+   "Code Review Standard"
+  ],
+  "expected_entities": [
+   "POL004",
+   "POL010",
+   "PRJ008"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ008",
+    "POL010",
+    "2025-08-30"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ008",
+    "POL004",
+    "2025-08-30"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ008",
+     "POL010",
+     "2025-08-30"
+    ],
+    "docs": [
+     "DOC008",
+     "DOC045",
+     "DOC046",
+     "DOC047",
+     "DOC048",
+     "DOC135"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ008",
+     "POL004",
+     "2025-08-30"
+    ],
+    "docs": [
+     "DOC008",
+     "DOC045",
+     "DOC046",
+     "DOC047",
+     "DOC048",
+     "DOC129"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0335",
+  "original_question": "Which policies govern Onboarding Suite?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "department",
+  "question": "Could you tell me what larger division the Hyderabad Engineering group is a part of?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Engineering"
+  ],
+  "expected_entities": [
+   "DEP001",
+   "TEAM001"
+  ],
+  "expected_edges": [
+   [
+    "PART_OF",
+    "TEAM001",
+    "DEP001",
+    "2024-01-01"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "PART_OF",
+     "TEAM001",
+     "DEP001",
+     "2024-01-01"
+    ],
+    "docs": [
+     "DOC156"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0269",
+  "original_question": "Which department does the Hyderabad Engineering team belong to?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "policies",
+  "question": "Could you tell me what specific guidelines and regulations apply to Mobile Wallet?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Disaster Recovery Policy",
+   "Encryption Standard",
+   "Password Policy"
+  ],
+  "expected_entities": [
+   "POL007",
+   "POL014",
+   "POL028",
+   "PRJ005"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ005",
+    "POL028",
+    "2025-02-15"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ005",
+    "POL007",
+    "2025-02-15"
+   ],
+   [
+    "GOVERNED_BY",
+    "PRJ005",
+    "POL014",
+    "2025-02-15"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ005",
+     "POL028",
+     "2025-02-15"
+    ],
+    "docs": [
+     "DOC005",
+     "DOC153"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ005",
+     "POL007",
+     "2025-02-15"
+    ],
+    "docs": [
+     "DOC005",
+     "DOC132"
+    ]
+   },
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ005",
+     "POL014",
+     "2025-02-15"
+    ],
+    "docs": [
+     "DOC005",
+     "DOC139"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0333",
+  "original_question": "Which policies govern Mobile Wallet?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "owner",
+  "question": "Could you tell me which specific group inside the organization is currently in charge of managing Cloud Migration?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Chennai Infrastructure"
+  ],
+  "expected_entities": [
+   "PRJ025",
+   "TEAM006"
+  ],
+  "expected_edges": [
+   [
+    "OWNS",
+    "TEAM006",
+    "PRJ025",
+    "2025-10-17"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "OWNS",
+     "TEAM006",
+     "PRJ025",
+     "2025-10-17"
+    ],
+    "docs": [
+     "DOC025",
+     "DOC074",
+     "DOC161",
+     "DOC179"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0304",
+  "original_question": "Which team currently owns Cloud Migration?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "policies",
+  "question": "Could you tell me what specific policies are in place to regulate Audit Tracker?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Data Classification Policy"
+  ],
+  "expected_entities": [
+   "POL023",
+   "PRJ015"
+  ],
+  "expected_edges": [
+   [
+    "GOVERNED_BY",
+    "PRJ015",
+    "POL023",
+    "2024-09-16"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "GOVERNED_BY",
+     "PRJ015",
+     "POL023",
+     "2024-09-16"
+    ],
+    "docs": [
+     "DOC015",
+     "DOC061",
+     "DOC148"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0322",
+  "original_question": "Which policies govern Audit Tracker?"
+ },
+ {
+  "category": "single_hop",
+  "subtype": "department",
+  "question": "Could you tell me what organizational division the Bengaluru Analytics group falls under?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Operations"
+  ],
+  "expected_entities": [
+   "DEP005",
+   "TEAM005"
+  ],
+  "expected_edges": [
+   [
+    "PART_OF",
+    "TEAM005",
+    "DEP005",
+    "2024-01-01"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "PART_OF",
+     "TEAM005",
+     "DEP005",
+     "2024-01-01"
+    ],
+    "docs": [
+     "DOC160"
+    ]
+   }
+  ],
+  "as_of": "2026-12-09",
+  "time_constrained": false,
+  "split": "dev",
+  "question_id": "Q0263",
+  "original_question": "Which department does the Bengaluru Analytics team belong to?"
+ },
+ {
+  "category": "temporal",
+  "subtype": "uses_at_date",
+  "question": "Could you tell me what specific tech stack was utilized by Notification Center back on the date of 2024-12-11?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Airflow",
+   "FastAPI",
+   "Prometheus"
+  ],
+  "expected_entities": [
+   "PRJ013",
+   "TECH008",
+   "TECH016",
+   "TECH020"
+  ],
+  "expected_edges": [
+   [
+    "USES",
+    "PRJ013",
+    "TECH016",
+    "2024-04-11"
+   ],
+   [
+    "USES",
+    "PRJ013",
+    "TECH020",
+    "2024-04-11"
+   ],
+   [
+    "USES",
+    "PRJ013",
+    "TECH008",
+    "2024-04-11"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "USES",
+     "PRJ013",
+     "TECH016",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC058"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ013",
+     "TECH020",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC013",
+     "DOC058"
+    ]
+   },
+   {
+    "edge": [
+     "USES",
+     "PRJ013",
+     "TECH008",
+     "2024-04-11"
+    ],
+    "docs": [
+     "DOC013",
+     "DOC058"
+    ]
+   }
+  ],
+  "as_of": "2024-12-11",
+  "time_constrained": true,
+  "split": "dev",
+  "question_id": "Q0416",
+  "original_question": "Which technologies did Notification Center use on 2024-12-11?"
+ },
+ {
+  "category": "temporal",
+  "subtype": "team_membership",
+  "question": "Could you tell me what specific department Diya Patel belonged to back on 2025-06-13?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Singapore Payments"
+  ],
+  "expected_entities": [
+   "EMP074",
+   "TEAM014"
+  ],
+  "expected_edges": [
+   [
+    "MEMBER_OF",
+    "EMP074",
+    "TEAM014",
+    "2025-06-03"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "MEMBER_OF",
+     "EMP074",
+     "TEAM014",
+     "2025-06-03"
+    ],
+    "docs": [
+     "DOC169",
+     "DOC195",
+     "DOC203"
+    ]
+   }
+  ],
+  "as_of": "2025-06-13",
+  "time_constrained": true,
+  "split": "dev",
+  "question_id": "Q0387",
+  "original_question": "Which team was Diya Patel a member of on 2025-06-13?"
+ },
+ {
+  "category": "temporal",
+  "subtype": "team_membership",
+  "question": "Could you please tell me what specific group Vivaan Iyer belonged to back on 2025-12-19?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "London Compliance"
+  ],
+  "expected_entities": [
+   "EMP002",
+   "TEAM012"
+  ],
+  "expected_edges": [
+   [
+    "MEMBER_OF",
+    "EMP002",
+    "TEAM012",
+    "2025-05-12"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "MEMBER_OF",
+     "EMP002",
+     "TEAM012",
+     "2025-05-12"
+    ],
+    "docs": [
+     "DOC188"
+    ]
+   }
+  ],
+  "as_of": "2025-12-19",
+  "time_constrained": true,
+  "split": "dev",
+  "question_id": "Q0404",
+  "original_question": "Which team was Vivaan Iyer a member of on 2025-12-19?"
+ },
+ {
+  "category": "temporal",
+  "subtype": "manages_after",
+  "question": "Could you tell me who was responsible for running Pricing Optimizer back on 2025-10-01?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Diya Patel"
+  ],
+  "expected_entities": [
+   "EMP074",
+   "PRJ014"
+  ],
+  "expected_edges": [
+   [
+    "MANAGES",
+    "EMP074",
+    "PRJ014",
+    "2025-09-21"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "MANAGES",
+     "EMP074",
+     "PRJ014",
+     "2025-09-21"
+    ],
+    "docs": [
+     "DOC014",
+     "DOC060",
+     "DOC182"
+    ]
+   }
+  ],
+  "as_of": "2025-10-01",
+  "time_constrained": true,
+  "split": "dev",
+  "question_id": "Q0364",
+  "original_question": "Who managed Pricing Optimizer on 2025-10-01?"
+ },
+ {
+  "category": "temporal",
+  "subtype": "works_on_at_date",
+  "question": "Could you tell me the names of the staff members who were contributing to Document Vault back on 2024-08-13?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Chloe Rao",
+   "Sneha Singh",
+   "Sofia Kulkarni"
+  ],
+  "expected_entities": [
+   "EMP009",
+   "EMP031",
+   "EMP051",
+   "PRJ017"
+  ],
+  "expected_edges": [
+   [
+    "WORKS_ON",
+    "EMP051",
+    "PRJ017",
+    "2024-04-25"
+   ],
+   [
+    "WORKS_ON",
+    "EMP031",
+    "PRJ017",
+    "2024-06-26"
+   ],
+   [
+    "WORKS_ON",
+    "EMP009",
+    "PRJ017",
+    "2024-06-13"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP051",
+     "PRJ017",
+     "2024-04-25"
+    ],
+    "docs": [
+     "DOC017",
+     "DOC063",
+     "DOC064"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP031",
+     "PRJ017",
+     "2024-06-26"
+    ],
+    "docs": [
+     "DOC063"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP009",
+     "PRJ017",
+     "2024-06-13"
+    ],
+    "docs": [
+     "DOC017",
+     "DOC063",
+     "DOC064"
+    ]
+   }
+  ],
+  "as_of": "2024-08-13",
+  "time_constrained": true,
+  "split": "dev",
+  "question_id": "Q0448",
+  "original_question": "Which employees worked on Document Vault on 2024-08-13?"
+ },
+ {
+  "category": "temporal",
+  "subtype": "works_on_at_date",
+  "question": "Could you tell me the names of the staff members who were assigned to BR-109 for the Billing Revamp on 2026-05-06?",
+  "user_access": "confidential",
+  "answer_type": "set",
+  "answer": [
+   "Aarav Kulkarni",
+   "Liam Iyer",
+   "Lucas Singh",
+   "Rahul Joshi",
+   "Sneha Khan",
+   "Sofia Singh",
+   "Vikram Kulkarni"
+  ],
+  "expected_entities": [
+   "EMP012",
+   "EMP032",
+   "EMP052",
+   "EMP056",
+   "EMP072",
+   "EMP076",
+   "EMP092",
+   "PRJ009"
+  ],
+  "expected_edges": [
+   [
+    "WORKS_ON",
+    "EMP056",
+    "PRJ009",
+    "2025-10-11"
+   ],
+   [
+    "WORKS_ON",
+    "EMP072",
+    "PRJ009",
+    "2025-06-30"
+   ],
+   [
+    "WORKS_ON",
+    "EMP052",
+    "PRJ009",
+    "2025-06-29"
+   ],
+   [
+    "WORKS_ON",
+    "EMP032",
+    "PRJ009",
+    "2025-07-13"
+   ],
+   [
+    "WORKS_ON",
+    "EMP012",
+    "PRJ009",
+    "2025-05-24"
+   ],
+   [
+    "WORKS_ON",
+    "EMP092",
+    "PRJ009",
+    "2025-12-24"
+   ],
+   [
+    "WORKS_ON",
+    "EMP076",
+    "PRJ009",
+    "2026-02-06"
+   ],
+   [
+    "WORKS_ON",
+    "EMP052",
+    "PRJ009",
+    "2026-01-30"
+   ]
+  ],
+  "evidence": [
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP056",
+     "PRJ009",
+     "2025-10-11"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP072",
+     "PRJ009",
+     "2025-06-30"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP052",
+     "PRJ009",
+     "2025-06-29"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP032",
+     "PRJ009",
+     "2025-07-13"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP012",
+     "PRJ009",
+     "2025-05-24"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC049",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP092",
+     "PRJ009",
+     "2025-12-24"
+    ],
+    "docs": [
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP076",
+     "PRJ009",
+     "2026-02-06"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC050"
+    ]
+   },
+   {
+    "edge": [
+     "WORKS_ON",
+     "EMP052",
+     "PRJ009",
+     "2026-01-30"
+    ],
+    "docs": [
+     "DOC009",
+     "DOC050"
+    ]
+   }
+  ],
+  "as_of": "2026-05-06",
+  "time_constrained": true,
+  "split": "dev",
+  "question_id": "Q0424",
+  "original_question": "Which employees worked on BR-109 on 2026-05-06?"
+ }
+]

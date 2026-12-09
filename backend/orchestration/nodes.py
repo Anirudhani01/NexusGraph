@@ -6,12 +6,13 @@ from typing import Any, Protocol
 
 from backend.config import settings
 from backend.generation.answer_generator import AnswerOut, generate_answer
+from backend.orchestration.query_analyzer import RuleClassifier, route
 from backend.orchestration.state import GraphRAGState
 from backend.retrieval.baselines import Evidence
 from backend.retrieval.graph_retriever import EntityLinker, graph_search, relation_hints
 from backend.retrieval.vector_retriever import vector_search
 
-STRATEGIES = ("vector", "graph", "hybrid")
+STRATEGIES = ("vector", "graph", "hybrid", "adaptive")
 
 
 class Retrievers(Protocol):
@@ -52,6 +53,7 @@ class Nodes:
     retrievers: Retrievers
     llm_client: Any
     gen_model: str
+    classifier: Any = None  # used when strategy == "adaptive"; defaults to the rule-based classifier
 
     # ---- analysis
     def entity_extractor(self, s: GraphRAGState) -> dict:
@@ -62,8 +64,14 @@ class Nodes:
         strat = s.get("strategy", "hybrid")
         if strat not in STRATEGIES:
             raise ValueError(f"unknown strategy {strat!r}")
-        return {"retrieval_strategy": strat, "query_type": "unclassified", "attempt": s.get("attempt", 1),
-                "trace": s["trace"] + [f"strategy={strat} (fixed; adaptive selection arrives in week 8)"]}
+        base = {"attempt": s.get("attempt", 1)}
+        if strat != "adaptive":
+            return base | {"retrieval_strategy": strat, "query_type": "unclassified",
+                           "trace": s["trace"] + [f"strategy={strat} (fixed)"]}
+        a = (self.classifier or RuleClassifier()).classify(s["question"])
+        chosen = route(a, len(s.get("entities", [])))
+        return base | {"retrieval_strategy": chosen, "query_type": a.query_type,
+                       "trace": s["trace"] + [f"adaptive: classified {a.query_type} ({a.method}) -> {chosen}"]}
 
     # ---- retrieval
     def vector_retriever(self, s: GraphRAGState) -> dict:
@@ -83,7 +91,8 @@ class Nodes:
     def evidence_fusion(self, s: GraphRAGState) -> dict:
         chunks = [{"eid": f"C{i}", **r} for i, r in enumerate(s.get("vector_results", []), 1)]
         facts = list(s.get("graph_results", {}).get("facts", []))
-        ev = Evidence(s["retrieval_strategy"], chunks=chunks, facts=facts)
+        ev = Evidence(s["retrieval_strategy"], chunks=chunks, facts=facts,
+                      meta={"aliases": s.get("graph_results", {}).get("aliases", [])})
         return {"evidence": ev, "trace": s["trace"] + [f"fused {len(chunks)} chunks + {len(facts)} facts"]}
 
     # ---- generation and checking

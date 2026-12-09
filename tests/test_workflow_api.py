@@ -155,7 +155,7 @@ def test_request_body_cannot_raise_access_level(client_and_retr):
 def test_validation_errors(client_and_retr):
     c, _ = client_and_retr
     h = {"Authorization": "Bearer dev-internal"}
-    assert c.post("/chat", json={"question": "Who owns it?", "strategy": "adaptive"}, headers=h).status_code == 422
+    assert c.post("/chat", json={"question": "Who owns it?", "strategy": "magic"}, headers=h).status_code == 422
     assert c.post("/chat", json={"question": "x"}, headers=h).status_code == 422
 
 
@@ -164,3 +164,11 @@ def test_empty_evidence_costs_no_llm_call_and_no_retry():
     res, _, llm = run("hybrid", llm=llm, retr=FakeRetrievers(nchunks=0, nfacts=0))
     assert res["llm_calls"] == 0 and llm.prompts == [] and res["attempts"] == 1
     assert res["answer"]["insufficient_evidence"] and res["citations"] == [] and res["confidence"] == 0.0
+
+
+def test_chat_adaptive_strategy_reports_query_type(client_and_retr):
+    c, _ = client_and_retr
+    r = c.post("/chat", json={"question": "Which team owns Data Lake?", "strategy": "adaptive"},
+               headers={"Authorization": "Bearer dev-internal"})
+    assert r.status_code == 200
+    assert r.json()["strategy"] == "graph" and r.json()["query_type"] == "single_hop"

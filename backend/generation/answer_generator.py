@@ -49,6 +49,9 @@ def format_evidence(ev: Evidence) -> str:
             when += f" until {f['valid_to']}"
         parts.append(f"[{f['fact_id']}] {e(f['src'])} -{f['relation']}-> {e(f['dst'])} | {when} | "
                      f"sources: {', '.join(f['source_document_ids'][:4])}")
+    if parts and ev.meta.get("aliases"):  # tell the model which canonical entity an alias or code in the question means
+        note = "; ".join(f'"{a}" is {lab} "{name}"' for a, lab, name in ev.meta["aliases"])
+        parts.insert(0, f"(Names in the question: {note}. Evidence uses the full names.)")
     return "\n".join(parts) if parts else "(no evidence was retrieved)"
 
 

@@ -9,7 +9,7 @@ class GraphRAGState(TypedDict, total=False):
     user_id: str
     tenant_id: str
     user_access: str
-    strategy: str              # vector | graph | hybrid (fixed for now; chosen adaptively from week 8)
+    strategy: str              # vector | graph | hybrid | adaptive (adaptive = classify, then route)
     query_type: str
     entities: list[tuple[str, str]]
     retrieval_strategy: str

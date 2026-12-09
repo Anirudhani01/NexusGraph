@@ -39,6 +39,8 @@ HINTS = [  # (pattern, relationship types, hint group)
     (r"\bvendor|\bprovid", ["PROVIDES"], "vendor"),
     (r"\bsupersed", ["SUPERSEDES"], "supersede"),
 ]
+# Relationships that can end (assignments, usage, membership, ownership). Event-like ones (meetings, decisions) cannot.
+TIME_VARYING = {"WORKS_ON", "USES", "MEMBER_OF", "MANAGES", "OWNS"}
 ISO_DATE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
 
@@ -69,6 +71,7 @@ class LinkedEntity:
     eid: str
     label: str
     name: str
+    surface: str = ""  # the text in the question that matched (lower-cased)
 
 
 class EntityLinker:
@@ -95,7 +98,7 @@ class EntityLinker:
                 if eid in seen or n["tenant"] != tenant_id or RANK[n["access"]] > RANK[access_level]:
                     continue
                 seen.add(eid)
-                out.append(LinkedEntity(eid, n["label"], n["name"]))
+                out.append(LinkedEntity(eid, n["label"], n["name"], m.group(1)))
         return out
 
 
@@ -111,12 +114,23 @@ RETURN elementId(a) AS a_id, elementId(b) AS b_id, type(r) AS rel, outgoing,
        labels(a)[0] AS a_label, coalesce(a.name, a.title, a.description) AS a_name, a.date AS a_date, a.version AS a_ver,
        labels(b)[0] AS b_label, coalesce(b.name, b.title, b.description) AS b_name, b.date AS b_date, b.version AS b_ver,
        r.valid_from AS valid_from, r.valid_to AS valid_to, r.confidence AS confidence,
+       r.first_observed AS first_obs, r.last_observed AS last_obs,
+       reduce(m = '', v IN [(a)-[x]-() WHERE type(x) = type(r) AND x.last_observed IS NOT NULL | x.last_observed] |
+              CASE WHEN v > m THEN v ELSE m END) AS a_latest,
        r.source_document_ids AS docs, r.source_chunk_ids AS chunks, r.access_level AS access
 """
 
 
+def inferred_ended(r: dict, as_of: str) -> bool:
+    """Most documents never state that a relationship ended. But if a later document about the same entity lists
+    other relationships of this type and omits this one, it was last confirmed at `last_obs` and has since ended.
+    Used only when no explicit valid_to exists and the as-of date is after the last confirmation."""
+    last, latest = r.get("last_obs"), r.get("a_latest")
+    return bool(r["rel"] in TIME_VARYING and r["valid_to"] is None and last and latest and last < latest and as_of > last)
+
+
 def graph_search(driver, linker: EntityLinker, question: str, tenant_id: str = "acme", access_level: str = "internal",
-                 max_hops: int | None = None, max_facts: int | None = None) -> dict:
+                 max_hops: int | None = None, max_facts: int | None = None, infer_ends: bool = True) -> dict:
     t0 = time.time()
     max_facts = max_facts or settings.graph_max_facts
     types, hops = relation_hints(question)
@@ -124,7 +138,7 @@ def graph_search(driver, linker: EntityLinker, question: str, tenant_id: str = "
     as_of = question_date(question)
     linked = linker.link(question, tenant_id, access_level)
     frontier = {e.eid for e in linked}
-    seen_nodes, facts, queries = set(frontier), {}, 0
+    seen_nodes, facts, queries, dropped = set(frontier), {}, 0, 0
     for hop in range(1, hops + 1):
         if not frontier:
             break
@@ -134,6 +148,9 @@ def graph_search(driver, linker: EntityLinker, question: str, tenant_id: str = "
         queries += 1
         nxt = set()
         for r in rows:
+            if infer_ends and inferred_ended(r, as_of):
+                dropped += 1
+                continue
             src, dst = ((r["a_id"], r["b_id"]) if r["outgoing"] else (r["b_id"], r["a_id"]))
             key = (r["rel"], src, dst, r["valid_from"])
             if key in facts:
@@ -152,6 +169,7 @@ def graph_search(driver, linker: EntityLinker, question: str, tenant_id: str = "
     kept = ranked[:max_facts]
     for i, f in enumerate(kept, 1):
         f["fact_id"] = f"G{i}"
-    return {"facts": kept, "linked": [(e.label, e.name) for e in linked], "relation_types": types, "hops": hops,
-            "as_of": as_of, "truncated": len(ranked) - len(kept), "graph_queries": queries,
+    aliases = [(e.surface, e.label, e.name) for e in linked if e.surface and e.surface != norm_q(e.name)]
+    return {"facts": kept, "linked": [(e.label, e.name) for e in linked], "aliases": aliases, "relation_types": types, "hops": hops,
+            "as_of": as_of, "inferred_ended": dropped, "truncated": len(ranked) - len(kept), "graph_queries": queries,
             "latency_s": round(time.time() - t0, 4)}

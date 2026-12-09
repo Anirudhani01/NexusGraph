@@ -1,0 +1,115 @@
+{
+ "system": "b4",
+ "split": "dev",
+ "n_questions": 199,
+ "answered": 0,
+ "overall": {
+  "n": 199,
+  "prompt_tokens_est": 517.1055,
+  "evidence_recall": 0.9801,
+  "hit": 0.995,
+  "mrr": 0.4359,
+  "ndcg": 0.3074,
+  "precision_at_k": 0.2308,
+  "edge_recall": 0.9647,
+  "edge_precision": 0.805,
+  "n_retrieved_docs": 8.5477
+ },
+ "by_category": {
+  "aggregation": {
+   "n": 29,
+   "prompt_tokens_est": 301.1034,
+   "evidence_recall": 1.0,
+   "hit": 1.0,
+   "edge_recall": 0.977,
+   "edge_precision": 0.9761,
+   "n_retrieved_docs": 5.3448
+  },
+  "cross_document": {
+   "n": 24,
+   "prompt_tokens_est": 1310.2917,
+   "evidence_recall": 0.9293,
+   "hit": 1.0,
+   "mrr": 0.4167,
+   "ndcg": 0.2921,
+   "precision_at_k": 0.1833,
+   "edge_recall": 0.8453,
+   "edge_precision": 0.5527,
+   "n_retrieved_docs": 27.0833
+  },
+  "multi_hop": {
+   "n": 52,
+   "prompt_tokens_est": 604.9423,
+   "evidence_recall": 0.9759,
+   "hit": 1.0,
+   "edge_recall": 0.9642,
+   "edge_precision": 0.5585,
+   "n_retrieved_docs": 10.3654
+  },
+  "single_hop": {
+   "n": 38,
+   "prompt_tokens_est": 341.3158,
+   "evidence_recall": 1.0,
+   "hit": 1.0,
+   "mrr": 0.6667,
+   "ndcg": 0.4911,
+   "precision_at_k": 0.8,
+   "edge_recall": 0.9912,
+   "edge_precision": 0.9615,
+   "n_retrieved_docs": 4.1053
+  },
+  "temporal": {
+   "n": 56,
+   "prompt_tokens_est": 326.75,
+   "evidence_recall": 0.9821,
+   "hit": 0.9821,
+   "edge_recall": 0.9924,
+   "edge_precision": 0.95,
+   "n_retrieved_docs": 3.5893
+  }
+ },
+ "by_user_access": {
+  "confidential": {
+   "n": 184,
+   "prompt_tokens_est": 517.2717,
+   "evidence_recall": 0.9955,
+   "hit": 1.0,
+   "mrr": 0.471,
+   "ndcg": 0.3373,
+   "precision_at_k": 0.2435,
+   "edge_recall": 0.981,
+   "edge_precision": 0.8096,
+   "n_retrieved_docs": 8.7283
+  },
+  "internal": {
+   "n": 15,
+   "prompt_tokens_est": 515.0667,
+   "evidence_recall": 0.7922,
+   "hit": 0.9333,
+   "mrr": 0.1667,
+   "ndcg": 0.0779,
+   "precision_at_k": 0.1333,
+   "edge_recall": 0.7499,
+   "edge_precision": 0.7448,
+   "n_retrieved_docs": 6.3333
+  }
+ },
+ "efficiency": {
+  "retrieval_latency_mean_s": 0.015,
+  "retrieval_latency_p95_s": 0.0324,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "classifier_input_tokens": 0,
+  "output_tokens": 0,
+  "graph_queries_per_question": 1.49
+ },
+ "route_mix": {
+  "aggregation->graph": 29,
+  "cross_document->hybrid": 26,
+  "multi_hop->graph": 52,
+  "single_hop->graph": 36,
+  "temporal->graph": 56
+ },
+ "classifier": "rule",
+ "generation_model": null
+}

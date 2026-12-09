@@ -14,8 +14,8 @@ from backend.orchestration.nodes import Nodes, Retrievers
 from backend.orchestration.state import GraphRAGState
 
 
-def build_workflow(retrievers: Retrievers, llm_client, gen_model: str):
-    n = Nodes(retrievers, llm_client, gen_model)
+def build_workflow(retrievers: Retrievers, llm_client, gen_model: str, classifier=None):
+    n = Nodes(retrievers, llm_client, gen_model, classifier)
     g = StateGraph(GraphRAGState)
     for name in ("entity_extractor", "strategy_selector", "vector_retriever", "graph_retriever", "evidence_fusion",
                  "answer_generator", "citation_validator", "evidence_expander"):
@@ -38,6 +38,6 @@ def run_workflow(app, question: str, user: dict, strategy: str = "hybrid", max_a
     ans = state["answer"]
     return {"answer": {"items": ans["items"], "count": ans["count"], "insufficient_evidence": ans["insufficient_evidence"]},
             "citations": state["citations"], "confidence": state["confidence"],
-            "strategy": state["retrieval_strategy"], "attempts": state["attempt"], "llm_calls": state["llm_calls"],
+            "strategy": state["retrieval_strategy"], "query_type": state["query_type"], "attempts": state["attempt"], "llm_calls": state["llm_calls"],
             "entities": state["entities"], "trace": state["trace"],
             "evidence_counts": {"chunks": len(state["evidence"].chunks), "facts": len(state["evidence"].facts)}}

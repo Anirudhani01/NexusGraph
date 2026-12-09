@@ -42,4 +42,8 @@ def retrieval_metrics(q: dict, ev: Evidence, chunks_per_doc: dict[str, int], k: 
                  scorer.ext_key({"type": f["dst"]["label"], "name": f["dst"]["name"], "date": f["dst"].get("date")}))
                 for f in ev.facts}
         out["edge_recall"] = len(have & gold_triples) / len(gold_triples) if gold_triples else 0.0
+        # precision among facts of the relation types the question needs: counts stale or irrelevant edges
+        types = {t[1] for t in gold_triples}
+        same = {h for h in have if h[1] in types}
+        out["edge_precision"] = len(same & gold_triples) / len(same) if same else 0.0
     return out

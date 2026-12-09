@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     chunk_min_tokens: int = 60
     llm_cache_dir: str = ".cache/llm"
     llm_min_interval_s: float = 0.2  # simple rate limit between calls
+    gemini_rpm: float = 13  # free tier allows 15 requests/minute per model; stay under it
     llm_max_retries: int = 5
 
 

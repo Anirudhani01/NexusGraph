@@ -54,7 +54,7 @@ class GeminiClient:
 
     def _throttle(self):
         with self._lock:
-            wait = settings.llm_min_interval_s - (time.time() - self._last_call)
+            wait = max(settings.llm_min_interval_s, 60 / settings.gemini_rpm) - (time.time() - self._last_call)
             if wait > 0:
                 time.sleep(wait)
             self._last_call = time.time()

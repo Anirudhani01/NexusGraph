@@ -1,0 +1,69 @@
+{
+ "split": "dev",
+ "file": "datasets/benchmark/dev.json",
+ "n": 199,
+ "rule": {
+  "fallbacks": 0,
+  "accuracy": 0.99,
+  "per_category": {
+   "single_hop": 0.947,
+   "multi_hop": 1.0,
+   "cross_document": 1.0,
+   "temporal": 1.0,
+   "aggregation": 1.0
+  },
+  "confusion": {
+   "aggregation": {
+    "aggregation": 29
+   },
+   "cross_document": {
+    "cross_document": 24
+   },
+   "multi_hop": {
+    "multi_hop": 52
+   },
+   "single_hop": {
+    "single_hop": 36,
+    "cross_document": 2
+   },
+   "temporal": {
+    "temporal": 56
+   }
+  },
+  "as_of_accuracy": 1.0
+ },
+ "llm": {
+  "fallbacks": 0,
+  "accuracy": 0.98,
+  "per_category": {
+   "single_hop": 0.947,
+   "multi_hop": 0.981,
+   "cross_document": 0.958,
+   "temporal": 1.0,
+   "aggregation": 1.0
+  },
+  "confusion": {
+   "aggregation": {
+    "aggregation": 29
+   },
+   "cross_document": {
+    "cross_document": 23,
+    "multi_hop": 1
+   },
+   "multi_hop": {
+    "multi_hop": 51,
+    "cross_document": 1
+   },
+   "single_hop": {
+    "single_hop": 36,
+    "temporal": 2
+   },
+   "temporal": {
+    "temporal": 56
+   }
+  },
+  "as_of_accuracy": 1.0,
+  "llm_calls": 16,
+  "input_tokens": 4011
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "system": "b1",
+ "split": "dev",
+ "n_questions": 199,
+ "answered": 0,
+ "overall": {
+  "n": 199,
+  "prompt_tokens_est": 1667.0503,
+  "evidence_recall": 0.6805,
+  "hit": 0.794,
+  "mrr": 0.6628,
+  "ndcg": 0.5539,
+  "precision_at_k": 0.3191,
+  "n_retrieved_docs": 8.6131
+ },
+ "by_category": {
+  "aggregation": {
+   "n": 29,
+   "prompt_tokens_est": 1608.5517,
+   "evidence_recall": 0.6092,
+   "hit": 0.7241,
+   "mrr": 0.5713,
+   "ndcg": 0.4204,
+   "precision_at_k": 0.2862,
+   "n_retrieved_docs": 8.8621
+  },
+  "cross_document": {
+   "n": 24,
+   "prompt_tokens_est": 1315.4167,
+   "evidence_recall": 0.4044,
+   "hit": 0.5417,
+   "mrr": 0.4296,
+   "ndcg": 0.3362,
+   "precision_at_k": 0.1375,
+   "n_retrieved_docs": 9.2917
+  },
+  "multi_hop": {
+   "n": 52,
+   "prompt_tokens_est": 1851.9615,
+   "evidence_recall": 0.3326,
+   "hit": 0.6346,
+   "mrr": 0.3336,
+   "ndcg": 0.1911,
+   "precision_at_k": 0.1673,
+   "n_retrieved_docs": 9.2115
+  },
+  "single_hop": {
+   "n": 38,
+   "prompt_tokens_est": 1522.4211,
+   "evidence_recall": 0.9474,
+   "hit": 0.9474,
+   "mrr": 0.9167,
+   "ndcg": 0.8398,
+   "precision_at_k": 0.4289,
+   "n_retrieved_docs": 8.2105
+  },
+  "temporal": {
+   "n": 56,
+   "prompt_tokens_est": 1774.4821,
+   "evidence_recall": 0.9777,
+   "hit": 0.9821,
+   "mrr": 0.9435,
+   "ndcg": 0.8591,
+   "precision_at_k": 0.4804,
+   "n_retrieved_docs": 7.9107
+  }
+ },
+ "by_user_access": {
+  "confidential": {
+   "n": 184,
+   "prompt_tokens_est": 1655.9891,
+   "evidence_recall": 0.7051,
+   "hit": 0.8098,
+   "mrr": 0.6865,
+   "ndcg": 0.5823,
+   "precision_at_k": 0.3326,
+   "n_retrieved_docs": 8.5489
+  },
+  "internal": {
+   "n": 15,
+   "prompt_tokens_est": 1802.7333,
+   "evidence_recall": 0.3785,
+   "hit": 0.6,
+   "mrr": 0.3722,
+   "ndcg": 0.2052,
+   "precision_at_k": 0.1533,
+   "n_retrieved_docs": 9.4
+  }
+ },
+ "efficiency": {
+  "retrieval_latency_mean_s": 0.0285,
+  "retrieval_latency_p95_s": 0.0302,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "classifier_input_tokens": 0,
+  "output_tokens": 0,
+  "graph_queries_per_question": 0
+ },
+ "route_mix": null,
+ "classifier": null,
+ "generation_model": null
+}
