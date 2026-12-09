@@ -188,6 +188,8 @@ make schema                   # constraints + 768-dim vector index
 make data                     # gold graph, template documents (datasets/raw), benchmark (datasets/benchmark)
 make prose                    # optional: Gemini rewrites documents in natural prose (fact-checked; ~10 min first run, then cached)
 make ingest                   # parse, chunk, embed (BGE) and store documents in Neo4j
+make extract                  # Gemini relation extraction with provenance (resumable; free-tier quota!)
+make resolve                  # entity resolution ablation + build the knowledge graph in Neo4j
 make test                     # unit tests
 uv run pytest -m integration  # needs Neo4j running and a valid Gemini key
 ```

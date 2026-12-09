@@ -1,0 +1,1070 @@
+{
+ "exact": {
+  "stats": {
+   "self_loops_dropped": 6,
+   "mentions": 3886,
+   "entities": 331,
+   "relations_out": 1937
+  },
+  "labelled_mentions": 3866,
+  "pairwise_overall": {
+   "tp": 41504,
+   "pred_pairs": 43955,
+   "gold_pairs": 56518,
+   "precision": 0.9442,
+   "recall": 0.7344,
+   "f1": 0.8262
+  },
+  "pairwise_by_type": {
+   "Decision": {
+    "tp": 64,
+    "pred_pairs": 564,
+    "gold_pairs": 64,
+    "precision": 0.1135,
+    "recall": 1.0,
+    "f1": 0.2038
+   },
+   "Department": {
+    "tp": 660,
+    "pred_pairs": 660,
+    "gold_pairs": 660,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Employee": {
+    "tp": 4563,
+    "pred_pairs": 4563,
+    "gold_pairs": 4563,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Meeting": {
+    "tp": 15,
+    "pred_pairs": 39,
+    "gold_pairs": 15,
+    "precision": 0.3846,
+    "recall": 1.0,
+    "f1": 0.5556
+   },
+   "Policy": {
+    "tp": 1576,
+    "pred_pairs": 1640,
+    "gold_pairs": 1576,
+    "precision": 0.961,
+    "recall": 1.0,
+    "f1": 0.9801
+   },
+   "Project": {
+    "tp": 29042,
+    "pred_pairs": 29042,
+    "gold_pairs": 44056,
+    "precision": 1.0,
+    "recall": 0.6592,
+    "f1": 0.7946
+   },
+   "Requirement": {
+    "tp": 204,
+    "pred_pairs": 1909,
+    "gold_pairs": 204,
+    "precision": 0.1069,
+    "recall": 1.0,
+    "f1": 0.1931
+   },
+   "Risk": {
+    "tp": 64,
+    "pred_pairs": 222,
+    "gold_pairs": 64,
+    "precision": 0.2883,
+    "recall": 1.0,
+    "f1": 0.4476
+   },
+   "System": {
+    "tp": 540,
+    "pred_pairs": 540,
+    "gold_pairs": 540,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Team": {
+    "tp": 3849,
+    "pred_pairs": 3849,
+    "gold_pairs": 3849,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Technology": {
+    "tp": 927,
+    "pred_pairs": 927,
+    "gold_pairs": 927,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "entities": {
+   "predicted_clusters_with_gold": 321,
+   "predicted_total": 331,
+   "gold_entities_mentioned": 396,
+   "over_merged_clusters": 33,
+   "split_gold_entities": 30
+  },
+  "graph_edges": {
+   "tp": 744,
+   "fp": 127,
+   "fn": 171,
+   "precision": 0.8542,
+   "recall": 0.8131,
+   "f1": 0.8331
+  },
+  "examples": {
+   "over_merged": [
+    {
+     "cluster": "Incident Response Policy",
+     "gold": [
+      "Incident Response Policy",
+      "Incident Response Policy"
+     ]
+    },
+    {
+     "cluster": "Acceptable Use Policy",
+     "gold": [
+      "Acceptable Use Policy",
+      "Acceptable Use Policy"
+     ]
+    },
+    {
+     "cluster": "Access Control Policy",
+     "gold": [
+      "Access Control Policy",
+      "Access Control Policy"
+     ]
+    },
+    {
+     "cluster": "Data Retention Policy",
+     "gold": [
+      "Data Retention Policy",
+      "Data Retention Policy"
+     ]
+    },
+    {
+     "cluster": "Vendor Management Policy",
+     "gold": [
+      "Vendor Management Policy",
+      "Vendor Management Policy"
+     ]
+    },
+    {
+     "cluster": "Enterprise Security Policy",
+     "gold": [
+      "Enterprise Security Policy",
+      "Enterprise Security Policy"
+     ]
+    },
+    {
+     "cluster": "GDPR-compliant data export",
+     "gold": [
+      "GDPR-compliant data export",
+      "GDPR-compliant data export",
+      "GDPR-compliant data export",
+      "GDPR-compliant data export"
+     ]
+    },
+    {
+     "cluster": "response time under 200 ms",
+     "gold": [
+      "Response time under 200 ms",
+      "Response time under 200 ms",
+      "Response time under 200 ms",
+      "Response time under 200 ms"
+     ]
+    }
+   ],
+   "split": [
+    {
+     "gold": "Banking Application",
+     "clusters": [
+      "Banking App",
+      "Banking Application",
+      "BA-101"
+     ]
+    },
+    {
+     "gold": "Customer Portal",
+     "clusters": [
+      "Customer Portal",
+      "CP-102"
+     ]
+    },
+    {
+     "gold": "Fraud Detection",
+     "clusters": [
+      "FD-103",
+      "Fraud Detection"
+     ]
+    },
+    {
+     "gold": "Data Lake",
+     "clusters": [
+      "DL-104",
+      "Data Lake"
+     ]
+    },
+    {
+     "gold": "Mobile Wallet",
+     "clusters": [
+      "Mobile Wallet",
+      "MW-105"
+     ]
+    },
+    {
+     "gold": "Loyalty Engine",
+     "clusters": [
+      "Loyalty Engine",
+      "LE-106"
+     ]
+    },
+    {
+     "gold": "Risk Dashboard",
+     "clusters": [
+      "RD-107",
+      "Risk Dashboard"
+     ]
+    },
+    {
+     "gold": "Onboarding Suite",
+     "clusters": [
+      "Onboarding Suite",
+      "OS-108"
+     ]
+    }
+   ]
+  }
+ },
+ "+type_reconcile": {
+  "stats": {
+   "retyped_mentions": 6,
+   "relations_dropped_after_retype": 2,
+   "self_loops_dropped": 6,
+   "mentions": 3882,
+   "entities": 325,
+   "relations_out": 1935
+  },
+  "labelled_mentions": 3866,
+  "pairwise_overall": {
+   "tp": 41504,
+   "pred_pairs": 43955,
+   "gold_pairs": 56518,
+   "precision": 0.9442,
+   "recall": 0.7344,
+   "f1": 0.8262
+  },
+  "pairwise_by_type": {
+   "Decision": {
+    "tp": 64,
+    "pred_pairs": 564,
+    "gold_pairs": 64,
+    "precision": 0.1135,
+    "recall": 1.0,
+    "f1": 0.2038
+   },
+   "Department": {
+    "tp": 660,
+    "pred_pairs": 660,
+    "gold_pairs": 660,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Employee": {
+    "tp": 4563,
+    "pred_pairs": 4563,
+    "gold_pairs": 4563,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Meeting": {
+    "tp": 15,
+    "pred_pairs": 39,
+    "gold_pairs": 15,
+    "precision": 0.3846,
+    "recall": 1.0,
+    "f1": 0.5556
+   },
+   "Policy": {
+    "tp": 1576,
+    "pred_pairs": 1640,
+    "gold_pairs": 1576,
+    "precision": 0.961,
+    "recall": 1.0,
+    "f1": 0.9801
+   },
+   "Project": {
+    "tp": 29042,
+    "pred_pairs": 29042,
+    "gold_pairs": 44056,
+    "precision": 1.0,
+    "recall": 0.6592,
+    "f1": 0.7946
+   },
+   "Requirement": {
+    "tp": 204,
+    "pred_pairs": 1909,
+    "gold_pairs": 204,
+    "precision": 0.1069,
+    "recall": 1.0,
+    "f1": 0.1931
+   },
+   "Risk": {
+    "tp": 64,
+    "pred_pairs": 222,
+    "gold_pairs": 64,
+    "precision": 0.2883,
+    "recall": 1.0,
+    "f1": 0.4476
+   },
+   "System": {
+    "tp": 540,
+    "pred_pairs": 540,
+    "gold_pairs": 540,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Team": {
+    "tp": 3849,
+    "pred_pairs": 3849,
+    "gold_pairs": 3849,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Technology": {
+    "tp": 927,
+    "pred_pairs": 927,
+    "gold_pairs": 927,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "entities": {
+   "predicted_clusters_with_gold": 321,
+   "predicted_total": 325,
+   "gold_entities_mentioned": 396,
+   "over_merged_clusters": 33,
+   "split_gold_entities": 30
+  },
+  "graph_edges": {
+   "tp": 748,
+   "fp": 121,
+   "fn": 167,
+   "precision": 0.8608,
+   "recall": 0.8175,
+   "f1": 0.8386
+  },
+  "examples": {
+   "over_merged": [
+    {
+     "cluster": "Incident Response Policy",
+     "gold": [
+      "Incident Response Policy",
+      "Incident Response Policy"
+     ]
+    },
+    {
+     "cluster": "Acceptable Use Policy",
+     "gold": [
+      "Acceptable Use Policy",
+      "Acceptable Use Policy"
+     ]
+    },
+    {
+     "cluster": "Access Control Policy",
+     "gold": [
+      "Access Control Policy",
+      "Access Control Policy"
+     ]
+    },
+    {
+     "cluster": "Data Retention Policy",
+     "gold": [
+      "Data Retention Policy",
+      "Data Retention Policy"
+     ]
+    },
+    {
+     "cluster": "Vendor Management Policy",
+     "gold": [
+      "Vendor Management Policy",
+      "Vendor Management Policy"
+     ]
+    },
+    {
+     "cluster": "Enterprise Security Policy",
+     "gold": [
+      "Enterprise Security Policy",
+      "Enterprise Security Policy"
+     ]
+    },
+    {
+     "cluster": "GDPR-compliant data export",
+     "gold": [
+      "GDPR-compliant data export",
+      "GDPR-compliant data export",
+      "GDPR-compliant data export",
+      "GDPR-compliant data export"
+     ]
+    },
+    {
+     "cluster": "response time under 200 ms",
+     "gold": [
+      "Response time under 200 ms",
+      "Response time under 200 ms",
+      "Response time under 200 ms",
+      "Response time under 200 ms"
+     ]
+    }
+   ],
+   "split": [
+    {
+     "gold": "Banking Application",
+     "clusters": [
+      "Banking App",
+      "Banking Application",
+      "BA-101"
+     ]
+    },
+    {
+     "gold": "Customer Portal",
+     "clusters": [
+      "Customer Portal",
+      "CP-102"
+     ]
+    },
+    {
+     "gold": "Fraud Detection",
+     "clusters": [
+      "FD-103",
+      "Fraud Detection"
+     ]
+    },
+    {
+     "gold": "Data Lake",
+     "clusters": [
+      "DL-104",
+      "Data Lake"
+     ]
+    },
+    {
+     "gold": "Mobile Wallet",
+     "clusters": [
+      "Mobile Wallet",
+      "MW-105"
+     ]
+    },
+    {
+     "gold": "Loyalty Engine",
+     "clusters": [
+      "Loyalty Engine",
+      "LE-106"
+     ]
+    },
+    {
+     "gold": "Risk Dashboard",
+     "clusters": [
+      "RD-107",
+      "Risk Dashboard"
+     ]
+    },
+    {
+     "gold": "Onboarding Suite",
+     "clusters": [
+      "Onboarding Suite",
+      "OS-108"
+     ]
+    }
+   ]
+  }
+ },
+ "+alias_merge": {
+  "stats": {
+   "retyped_mentions": 6,
+   "relations_dropped_after_retype": 2,
+   "alias_unions_offered": 480,
+   "self_loops_dropped": 6,
+   "mentions": 3882,
+   "entities": 294,
+   "relations_out": 1935
+  },
+  "labelled_mentions": 3866,
+  "pairwise_overall": {
+   "tp": 56518,
+   "pred_pairs": 58969,
+   "gold_pairs": 56518,
+   "precision": 0.9584,
+   "recall": 1.0,
+   "f1": 0.9788
+  },
+  "pairwise_by_type": {
+   "Decision": {
+    "tp": 64,
+    "pred_pairs": 564,
+    "gold_pairs": 64,
+    "precision": 0.1135,
+    "recall": 1.0,
+    "f1": 0.2038
+   },
+   "Department": {
+    "tp": 660,
+    "pred_pairs": 660,
+    "gold_pairs": 660,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Employee": {
+    "tp": 4563,
+    "pred_pairs": 4563,
+    "gold_pairs": 4563,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Meeting": {
+    "tp": 15,
+    "pred_pairs": 39,
+    "gold_pairs": 15,
+    "precision": 0.3846,
+    "recall": 1.0,
+    "f1": 0.5556
+   },
+   "Policy": {
+    "tp": 1576,
+    "pred_pairs": 1640,
+    "gold_pairs": 1576,
+    "precision": 0.961,
+    "recall": 1.0,
+    "f1": 0.9801
+   },
+   "Project": {
+    "tp": 44056,
+    "pred_pairs": 44056,
+    "gold_pairs": 44056,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Requirement": {
+    "tp": 204,
+    "pred_pairs": 1909,
+    "gold_pairs": 204,
+    "precision": 0.1069,
+    "recall": 1.0,
+    "f1": 0.1931
+   },
+   "Risk": {
+    "tp": 64,
+    "pred_pairs": 222,
+    "gold_pairs": 64,
+    "precision": 0.2883,
+    "recall": 1.0,
+    "f1": 0.4476
+   },
+   "System": {
+    "tp": 540,
+    "pred_pairs": 540,
+    "gold_pairs": 540,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Team": {
+    "tp": 3849,
+    "pred_pairs": 3849,
+    "gold_pairs": 3849,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Technology": {
+    "tp": 927,
+    "pred_pairs": 927,
+    "gold_pairs": 927,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "entities": {
+   "predicted_clusters_with_gold": 290,
+   "predicted_total": 294,
+   "gold_entities_mentioned": 396,
+   "over_merged_clusters": 33,
+   "split_gold_entities": 0
+  },
+  "graph_edges": {
+   "tp": 748,
+   "fp": 121,
+   "fn": 167,
+   "precision": 0.8608,
+   "recall": 0.8175,
+   "f1": 0.8386
+  },
+  "examples": {
+   "over_merged": [
+    {
+     "cluster": "Incident Response Policy",
+     "gold": [
+      "Incident Response Policy",
+      "Incident Response Policy"
+     ]
+    },
+    {
+     "cluster": "Acceptable Use Policy",
+     "gold": [
+      "Acceptable Use Policy",
+      "Acceptable Use Policy"
+     ]
+    },
+    {
+     "cluster": "Access Control Policy",
+     "gold": [
+      "Access Control Policy",
+      "Access Control Policy"
+     ]
+    },
+    {
+     "cluster": "Data Retention Policy",
+     "gold": [
+      "Data Retention Policy",
+      "Data Retention Policy"
+     ]
+    },
+    {
+     "cluster": "Vendor Management Policy",
+     "gold": [
+      "Vendor Management Policy",
+      "Vendor Management Policy"
+     ]
+    },
+    {
+     "cluster": "Enterprise Security Policy",
+     "gold": [
+      "Enterprise Security Policy",
+      "Enterprise Security Policy"
+     ]
+    },
+    {
+     "cluster": "GDPR-compliant data export",
+     "gold": [
+      "GDPR-compliant data export",
+      "GDPR-compliant data export",
+      "GDPR-compliant data export",
+      "GDPR-compliant data export"
+     ]
+    },
+    {
+     "cluster": "response time under 200 ms",
+     "gold": [
+      "Response time under 200 ms",
+      "Response time under 200 ms",
+      "Response time under 200 ms",
+      "Response time under 200 ms"
+     ]
+    }
+   ],
+   "split": []
+  }
+ },
+ "+scoped_identity": {
+  "stats": {
+   "retyped_mentions": 6,
+   "relations_dropped_after_retype": 2,
+   "alias_unions_offered": 480,
+   "mentions": 3882,
+   "entities": 400,
+   "relations_out": 1941
+  },
+  "labelled_mentions": 3866,
+  "pairwise_overall": {
+   "tp": 56518,
+   "pred_pairs": 56518,
+   "gold_pairs": 56518,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "pairwise_by_type": {
+   "Decision": {
+    "tp": 64,
+    "pred_pairs": 64,
+    "gold_pairs": 64,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Department": {
+    "tp": 660,
+    "pred_pairs": 660,
+    "gold_pairs": 660,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Employee": {
+    "tp": 4563,
+    "pred_pairs": 4563,
+    "gold_pairs": 4563,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Meeting": {
+    "tp": 15,
+    "pred_pairs": 15,
+    "gold_pairs": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Policy": {
+    "tp": 1576,
+    "pred_pairs": 1576,
+    "gold_pairs": 1576,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Project": {
+    "tp": 44056,
+    "pred_pairs": 44056,
+    "gold_pairs": 44056,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Requirement": {
+    "tp": 204,
+    "pred_pairs": 204,
+    "gold_pairs": 204,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Risk": {
+    "tp": 64,
+    "pred_pairs": 64,
+    "gold_pairs": 64,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "System": {
+    "tp": 540,
+    "pred_pairs": 540,
+    "gold_pairs": 540,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Team": {
+    "tp": 3849,
+    "pred_pairs": 3849,
+    "gold_pairs": 3849,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Technology": {
+    "tp": 927,
+    "pred_pairs": 927,
+    "gold_pairs": 927,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "entities": {
+   "predicted_clusters_with_gold": 396,
+   "predicted_total": 400,
+   "gold_entities_mentioned": 396,
+   "over_merged_clusters": 0,
+   "split_gold_entities": 0
+  },
+  "graph_edges": {
+   "tp": 880,
+   "fp": 4,
+   "fn": 35,
+   "precision": 0.9955,
+   "recall": 0.9617,
+   "f1": 0.9783
+  },
+  "examples": {
+   "over_merged": [],
+   "split": []
+  }
+ },
+ "+embedding_context": {
+  "stats": {
+   "retyped_mentions": 6,
+   "relations_dropped_after_retype": 2,
+   "alias_unions_offered": 480,
+   "ambiguous_left_separate": 21,
+   "mentions": 3882,
+   "entities": 400,
+   "relations_out": 1941
+  },
+  "labelled_mentions": 3866,
+  "pairwise_overall": {
+   "tp": 56518,
+   "pred_pairs": 56518,
+   "gold_pairs": 56518,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "pairwise_by_type": {
+   "Decision": {
+    "tp": 64,
+    "pred_pairs": 64,
+    "gold_pairs": 64,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Department": {
+    "tp": 660,
+    "pred_pairs": 660,
+    "gold_pairs": 660,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Employee": {
+    "tp": 4563,
+    "pred_pairs": 4563,
+    "gold_pairs": 4563,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Meeting": {
+    "tp": 15,
+    "pred_pairs": 15,
+    "gold_pairs": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Policy": {
+    "tp": 1576,
+    "pred_pairs": 1576,
+    "gold_pairs": 1576,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Project": {
+    "tp": 44056,
+    "pred_pairs": 44056,
+    "gold_pairs": 44056,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Requirement": {
+    "tp": 204,
+    "pred_pairs": 204,
+    "gold_pairs": 204,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Risk": {
+    "tp": 64,
+    "pred_pairs": 64,
+    "gold_pairs": 64,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "System": {
+    "tp": 540,
+    "pred_pairs": 540,
+    "gold_pairs": 540,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Team": {
+    "tp": 3849,
+    "pred_pairs": 3849,
+    "gold_pairs": 3849,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Technology": {
+    "tp": 927,
+    "pred_pairs": 927,
+    "gold_pairs": 927,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "entities": {
+   "predicted_clusters_with_gold": 396,
+   "predicted_total": 400,
+   "gold_entities_mentioned": 396,
+   "over_merged_clusters": 0,
+   "split_gold_entities": 0
+  },
+  "graph_edges": {
+   "tp": 880,
+   "fp": 4,
+   "fn": 35,
+   "precision": 0.9955,
+   "recall": 0.9617,
+   "f1": 0.9783
+  },
+  "examples": {
+   "over_merged": [],
+   "split": []
+  }
+ },
+ "+llm_judge (full)": {
+  "stats": {
+   "retyped_mentions": 6,
+   "relations_dropped_after_retype": 2,
+   "alias_unions_offered": 480,
+   "llm_judged": 21,
+   "mentions": 3882,
+   "entities": 400,
+   "relations_out": 1941
+  },
+  "labelled_mentions": 3866,
+  "pairwise_overall": {
+   "tp": 56518,
+   "pred_pairs": 56518,
+   "gold_pairs": 56518,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "pairwise_by_type": {
+   "Decision": {
+    "tp": 64,
+    "pred_pairs": 64,
+    "gold_pairs": 64,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Department": {
+    "tp": 660,
+    "pred_pairs": 660,
+    "gold_pairs": 660,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Employee": {
+    "tp": 4563,
+    "pred_pairs": 4563,
+    "gold_pairs": 4563,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Meeting": {
+    "tp": 15,
+    "pred_pairs": 15,
+    "gold_pairs": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Policy": {
+    "tp": 1576,
+    "pred_pairs": 1576,
+    "gold_pairs": 1576,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Project": {
+    "tp": 44056,
+    "pred_pairs": 44056,
+    "gold_pairs": 44056,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Requirement": {
+    "tp": 204,
+    "pred_pairs": 204,
+    "gold_pairs": 204,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Risk": {
+    "tp": 64,
+    "pred_pairs": 64,
+    "gold_pairs": 64,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "System": {
+    "tp": 540,
+    "pred_pairs": 540,
+    "gold_pairs": 540,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Team": {
+    "tp": 3849,
+    "pred_pairs": 3849,
+    "gold_pairs": 3849,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "Technology": {
+    "tp": 927,
+    "pred_pairs": 927,
+    "gold_pairs": 927,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "entities": {
+   "predicted_clusters_with_gold": 396,
+   "predicted_total": 400,
+   "gold_entities_mentioned": 396,
+   "over_merged_clusters": 0,
+   "split_gold_entities": 0
+  },
+  "graph_edges": {
+   "tp": 880,
+   "fp": 4,
+   "fn": 35,
+   "precision": 0.9955,
+   "recall": 0.9617,
+   "f1": 0.9783
+  },
+  "examples": {
+   "over_merged": [],
+   "split": []
+  }
+ }
+}

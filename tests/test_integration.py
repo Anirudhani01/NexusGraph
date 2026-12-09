@@ -111,3 +111,33 @@ def test_access_and_tenant_filters_are_enforced_in_the_query(driver, tmp_path):
         full = {r["document_id"] for r in vector_search(driver, q, k=50, access_level="confidential")}
         assert full >= internal
     assert vector_search(driver, "project report", k=10, tenant_id="other-tenant", access_level="confidential") == []
+
+
+# ---------- week 5: resolved graph written twice without clearing (MERGE idempotency)
+def test_write_resolved_graph_is_idempotent_and_keeps_provenance(driver):
+    from backend.knowledge_graph.entity_resolution import ResolverConfig, resolve
+    from backend.knowledge_graph.graph_builder import clear_entity_layer, write_resolved_graph
+
+    def E(t, n, **kw):
+        return {"type": t, "name": n, "aliases": kw.get("aliases", []), "version": None, "date": None}
+
+    def R(s, rel, d, doc, vf=None, access="internal"):
+        return {"source": s, "relation": rel, "target": d, "valid_from": vf, "valid_to": None, "confidence": 1.0, "evidence": "q",
+                "source_chunk_id": f"{doc}_C00", "source_document_id": doc, "observed_at": "2026-12-09",
+                "extraction_method": "llm:m", "tenant_id": "acme", "access_level": access, "created_at": "t", "updated_at": "t"}
+
+    rels = [R(E("Employee", "Rahul Singh"), "WORKS_ON", E("Project", "Banking Application", aliases=["BA-101"]), "D1", vf="2025-01-01"),
+            R(E("Employee", "Rahul Singh"), "WORKS_ON", E("Project", "BA-101"), "D2"),
+            R(E("Team", "Pune Platform"), "OWNS", E("Project", "BA-101"), "D3", access="confidential")]
+    res = resolve(rels, ResolverConfig(embedding=False, llm=False))
+    clear_entity_layer(driver)
+    first = write_resolved_graph(driver, res)
+    write_resolved_graph(driver, res)
+    with driver.session() as s:
+        assert s.run("MATCH (n) WHERE n:Employee OR n:Project OR n:Team RETURN count(n) AS c").single()["c"] == 3 == first["nodes"]
+        assert s.run("MATCH ()-[r:WORKS_ON]->() RETURN count(r) AS c").single()["c"] == 1  # two chunks, one merged edge
+        e = s.run("MATCH ()-[r:WORKS_ON]->() RETURN r").single()["r"]
+        assert e["support_count"] == 2 and e["valid_from"] == "2025-01-01" and e["source_document_ids"] == ["D1", "D2"]
+        assert s.run("MATCH (p:Project) RETURN p.name AS n, p.aliases AS a").single().data() == {"n": "Banking Application", "a": ["BA-101"]}
+        assert s.run("MATCH ()-[r:OWNS]->() RETURN r.access_level AS a").single()["a"] == "confidential"
+    clear_entity_layer(driver)

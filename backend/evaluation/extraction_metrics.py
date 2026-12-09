@@ -13,24 +13,7 @@ from collections import Counter, defaultdict
 from backend.ingestion.document_parser import parse_document
 from data_generation.world_index import WorldIndex, surfaces
 
-VERSION_SUFFIX = re.compile(r"\s+(v|version\s+)?\d+(\.\d+)+$", re.I)
-
-
-def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s or "").strip().lower()
-
-
-def _strip(label: str, s: str) -> str:
-    s = norm(s)
-    s = re.sub(r"^(the|a|an)\s+", "", s)
-    s = re.sub(r"[\s.;:,]+$", "", s)  # cosmetic: trailing punctuation
-    if label == "Team":
-        s = re.sub(r"\s+team$", "", s)
-    if label == "Department":
-        s = re.sub(r"\s+department$", "", s)
-    if label == "Policy":
-        s = VERSION_SUFFIX.sub("", s)
-    return s
+from backend.knowledge_graph.normalization import norm, strip as _strip  # noqa: E402
 
 
 def is_prompt_dev(document_id: str) -> bool:
