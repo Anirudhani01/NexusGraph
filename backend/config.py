@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     neo4j_test_uri: str = "bolt://localhost:7688"
     llm_fast_model: str = "gemini-3.5-flash-lite"
     llm_strong_model: str = "gemini-3.5-flash"
+    generation_provider: str = "groq"  # answers for every system under evaluation (same model for all)
+    llm_generation_model: str = "gemini-3.5-flash"  # only if generation_provider == "gemini" (free tier: 20 req/day!)
+    today: str = "2026-12-09"  # the corpus "now"; "currently" means as of this date
+    retrieval_k: int = 10
+    graph_max_hops: int = 3
+    graph_max_facts: int = 80
     embedding_model: str = "BAAI/bge-base-en-v1.5"
     embedding_dim: int = 768
     chunk_max_tokens: int = 700

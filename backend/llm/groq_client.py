@@ -25,7 +25,7 @@ class GroqClient:
         self.model = model or settings.groq_model
         self.usage = Usage()
         self._lock = threading.Lock()
-        self._window: deque[tuple[float, int]] = deque()  # (time, tokens) over the last 60 s
+        self._window: deque[list] = deque()  # [time, tokens] over the last 60 s (entry is corrected after the call)
 
     def _path(self, model: str, prompt: str, schema_name: str) -> Path:
         return self.cache / (hashlib.sha256(f"{model}\n{schema_name}\n{prompt}".encode()).hexdigest() + ".json")
@@ -38,16 +38,19 @@ class GroqClient:
                     self._window.popleft()
                 used = sum(t for _, t in self._window)
                 if used + need <= settings.groq_tpm_limit or not self._window:
-                    self._window.append((now, need))
-                    return
+                    entry = [now, need]
+                    self._window.append(entry)
+                    return entry
                 wait = 60 - (now - self._window[0][0]) + 0.5
             time.sleep(max(wait, 0.5))
 
     def _post(self, payload: dict) -> dict:
         headers = {"Authorization": f"Bearer {settings.groq_api_key}", "Content-Type": "application/json"}
         for attempt in range(5):
-            self._wait_for_tokens(len(json.dumps(payload["messages"])) // 3 + payload.get("max_completion_tokens", 1000))
+            entry = self._wait_for_tokens(len(json.dumps(payload["messages"])) // 3 + payload.get("max_completion_tokens", 1000))
             r = httpx.post(URL, headers=headers, json=payload, timeout=120)
+            if r.status_code == 200:  # replace the worst-case reservation with what was really used
+                entry[1] = r.json().get("usage", {}).get("total_tokens", entry[1])
             if r.status_code == 429:
                 # per-minute limits clear quickly; a daily limit will keep failing and finally raise
                 time.sleep(min(float(r.headers.get("retry-after", 2**attempt * 2)), 60))
@@ -77,7 +80,11 @@ class GroqClient:
         path.write_text(json.dumps({"text": text}))
         return text
 
-    def structured(self, prompt: str, schema, model: str | None = None, max_tokens: int = 2000):
+    def is_cached_structured(self, prompt: str, schema, model: str | None = None) -> bool:
+        model = model or self.model
+        return self._path(model, prompt, schema.__name__ + json.dumps(schema.model_json_schema(), sort_keys=True)).exists()
+
+    def structured(self, prompt: str, schema, model: str | None = None, max_tokens: int = 1200):
         """Return an instance of the pydantic `schema` class (JSON-schema constrained output)."""
         model = model or self.model
         sj = schema.model_json_schema()

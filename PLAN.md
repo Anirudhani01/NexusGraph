@@ -159,3 +159,21 @@ pyproject.toml
    **BGE local**, because it is free, deterministic and gives the same embedder for all baselines.
 2. **Python tooling:** `uv` (recommended) or `pip` + `venv`.
 3. **Python version:** 3.11 or 3.12 recommended.
+
+---
+
+## 6. Execution notes (added during week 6)
+
+**LLM budget is the binding constraint.** Both API keys are free tier. Measured limits: Gemini `gemini-3.5-flash-lite`
+500 requests/day (extraction, prose rewriting); Gemini `gemini-3.5-flash` only 20/day; Groq `gpt-oss-120b`
+1000 requests/day and 8000 tokens/minute. Consequences:
+
+- Answer generation for **all systems uses one model (Groq `gpt-oss-120b`)**, keeping retrieval the only variable.
+- Retrieval metrics (evidence recall, hit, MRR, nDCG, edge recall) need no LLM, so they are computed on the whole split.
+- Answer metrics are run on a **stratified sample** first; the runner counts uncached calls and aborts above `--max-calls`.
+- The **test split stays untouched** until final evaluation (week 10). At 8000 tokens/minute the week-10 runs (5 systems,
+  6 ablations, repeated trials) must be spread over several days or use shorter prompts; plan for this early.
+
+**Benchmark bug found and fixed in week 6.** Technology-based questions had been generated for the wrong technology
+(late-binding closure). Fixed with regression tests and the benchmark regenerated (498 questions). Any number computed
+on the old benchmark is void.

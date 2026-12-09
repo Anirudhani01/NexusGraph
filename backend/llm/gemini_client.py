@@ -44,7 +44,7 @@ class GeminiClient:
     def _model(self, name: str) -> ChatGoogleGenerativeAI:
         if name not in self._models:
             self._models[name] = ChatGoogleGenerativeAI(
-                model=name, google_api_key=settings.google_api_key, temperature=0
+                model=name, google_api_key=settings.google_api_key, temperature=0, max_retries=1, timeout=90
             )
         return self._models[name]
 
@@ -65,7 +65,9 @@ class GeminiClient:
                 self._throttle()
                 return llm.invoke(prompt)
             except Exception as e:
-                if attempt == settings.llm_max_retries - 1 or "NOT_FOUND" in str(e) or "INVALID_ARGUMENT" in str(e):
+                msg = str(e)
+                daily = "RESOURCE_EXHAUSTED" in msg and ("PerDay" in msg or "per day" in msg.lower())
+                if attempt == settings.llm_max_retries - 1 or "NOT_FOUND" in msg or "INVALID_ARGUMENT" in msg or daily:
                     raise
                 time.sleep(2**attempt)
 
@@ -91,6 +93,11 @@ class GeminiClient:
         text = _text(msg.content)
         path.write_text(json.dumps({"text": text}))
         return text
+
+    def is_cached_structured(self, prompt: str, schema, model: str | None = None) -> bool:
+        """True if this exact structured call is already on disk (so running it costs no API request)."""
+        model = model or settings.llm_fast_model
+        return self._key(model, prompt, schema.__name__ + json.dumps(schema.model_json_schema(), sort_keys=True)).exists()
 
     def structured(self, prompt: str, schema, model: str | None = None):
         """Return an instance of the pydantic `schema` class."""

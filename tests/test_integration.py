@@ -141,3 +141,37 @@ def test_write_resolved_graph_is_idempotent_and_keeps_provenance(driver):
         assert s.run("MATCH (p:Project) RETURN p.name AS n, p.aliases AS a").single().data() == {"n": "Banking Application", "a": ["BA-101"]}
         assert s.run("MATCH ()-[r:OWNS]->() RETURN r.access_level AS a").single()["a"] == "confidential"
     clear_entity_layer(driver)
+
+
+# ---------- week 6: graph retrieval enforces tenant / access / validity inside Cypher
+def test_graph_search_filters_access_dates_and_follows_hops(driver):
+    from backend.knowledge_graph.graph_builder import clear_entity_layer
+    from backend.retrieval.graph_retriever import EntityLinker, graph_search
+
+    clear_entity_layer(driver)
+    with driver.session() as s:
+        s.run("""
+          CREATE (t:Technology {technology_id:'T1', name:'Neo4j', aliases:[], tenant_id:'acme', access_level:'public'})
+          CREATE (p1:Project {project_id:'P1', name:'Alpha', aliases:['AL-1'], tenant_id:'acme', access_level:'internal'})
+          CREATE (p2:Project {project_id:'P2', name:'Beta', aliases:[], tenant_id:'acme', access_level:'confidential'})
+          CREATE (e1:Employee {employee_id:'E1', name:'Asha Rao', aliases:[], tenant_id:'acme', access_level:'internal'})
+          CREATE (e2:Employee {employee_id:'E2', name:'Ben Das', aliases:[], tenant_id:'acme', access_level:'internal'})
+          CREATE (p1)-[:USES {tenant_id:'acme', access_level:'internal', vf_key:'', confidence:1.0, source_document_ids:['D1'], source_chunk_ids:['D1_C00']}]->(t)
+          CREATE (p2)-[:USES {tenant_id:'acme', access_level:'confidential', vf_key:'', confidence:1.0, source_document_ids:['D2'], source_chunk_ids:['D2_C00']}]->(t)
+          CREATE (e1)-[:WORKS_ON {tenant_id:'acme', access_level:'internal', valid_from:'2025-01-01', vf_key:'2025-01-01', confidence:1.0, source_document_ids:['D1'], source_chunk_ids:['D1_C00']}]->(p1)
+          CREATE (e2)-[:WORKS_ON {tenant_id:'acme', access_level:'internal', valid_from:'2026-06-01', vf_key:'2026-06-01', confidence:1.0, source_document_ids:['D1'], source_chunk_ids:['D1_C00']}]->(p1)
+        """)
+    lk = EntityLinker(driver)
+    q = "Which employees currently work on projects that use Neo4j?"
+    internal = graph_search(driver, lk, q, access_level="internal")
+    pairs = {(f["src"]["name"], f["relation"], f["dst"]["name"]) for f in internal["facts"]}
+    assert ("Alpha", "USES", "Neo4j") in pairs and ("Asha Rao", "WORKS_ON", "Alpha") in pairs and ("Ben Das", "WORKS_ON", "Alpha") in pairs
+    assert not any("Beta" in (a, c) for a, _, c in pairs), "confidential project leaked to an internal user"
+    full = graph_search(driver, lk, q, access_level="confidential")
+    assert any("Beta" in (f["src"]["name"], f["dst"]["name"]) for f in full["facts"])
+    # validity: as of 2026-01-01 only the earlier assignment holds
+    past = graph_search(driver, lk, "Which employees worked on projects that use Neo4j on 2026-01-01?", access_level="internal")
+    names = {f["src"]["name"] for f in past["facts"] if f["relation"] == "WORKS_ON"}
+    assert names == {"Asha Rao"}
+    assert graph_search(driver, lk, q, tenant_id="other-tenant")["facts"] == []
+    clear_entity_layer(driver)

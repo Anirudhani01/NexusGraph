@@ -190,6 +190,8 @@ make prose                    # optional: Gemini rewrites documents in natural p
 make ingest                   # parse, chunk, embed (BGE) and store documents in Neo4j
 make extract                  # Gemini relation extraction with provenance (resumable; free-tier quota!)
 make resolve                  # entity resolution ablation + build the knowledge graph in Neo4j
+uv run python -m backend.evaluation.benchmark --system b1 --split dev --retrieval-only   # free retrieval metrics (b1 vector, b2 graph)
+uv run python -m backend.evaluation.benchmark --system b2 --split dev --per-category 8     # answer metrics on a stratified sample (LLM calls: Groq)
 make test                     # unit tests
 uv run pytest -m integration  # needs Neo4j running and a valid Gemini key
 ```
