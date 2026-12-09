@@ -1,4 +1,4 @@
-.PHONY: up down test schema data prose ingest extract resolve
+.PHONY: up down test schema data prose ingest extract resolve api
 up:
 	docker-compose up -d
 down:
@@ -19,3 +19,5 @@ extract:
 	uv run python -m backend.knowledge_graph.run_extraction --split all --workers 3
 resolve:
 	uv run python -m backend.knowledge_graph.run_resolution
+api:
+	uv run uvicorn backend.main:app --reload --port 8000

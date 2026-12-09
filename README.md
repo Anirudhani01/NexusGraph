@@ -192,6 +192,19 @@ make extract                  # Gemini relation extraction with provenance (resu
 make resolve                  # entity resolution ablation + build the knowledge graph in Neo4j
 uv run python -m backend.evaluation.benchmark --system b1 --split dev --retrieval-only   # free retrieval metrics (b1 vector, b2 graph)
 uv run python -m backend.evaluation.benchmark --system b2 --split dev --per-category 8     # answer metrics on a stratified sample (LLM calls: Groq)
+make api                      # FastAPI on http://localhost:8000 (docs at /docs)
 make test                     # unit tests
 uv run pytest -m integration  # needs Neo4j running and a valid Gemini key
 ```
+
+## API (week 7)
+
+```bash
+make api
+curl -s localhost:8000/chat -H "Authorization: Bearer dev-internal" -H "Content-Type: application/json" \
+  -d '{"question": "Which team owns Data Lake?", "strategy": "hybrid"}'
+```
+
+`strategy` is `vector`, `graph` or `hybrid` for now (adaptive routing arrives in week 8). The user's tenant and access level are
+looked up from the bearer token on the server and can never be set from the request. The `dev-public`, `dev-internal` and
+`dev-confidential` tokens are for local development only; set `API_USERS` (JSON) in `.env` to replace them.

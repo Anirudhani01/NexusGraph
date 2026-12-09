@@ -20,6 +20,15 @@ class Settings(BaseSettings):
     retrieval_k: int = 10
     graph_max_hops: int = 3
     graph_max_facts: int = 80
+    hybrid_chunks: int = 5   # B3 budget: 5 chunks + 40 facts keeps total context comparable to B1/B2
+    hybrid_facts: int = 40
+    max_attempts: int = 2    # workflow: first try + at most one wider retry (bounded LLM calls)
+    # dev API tokens -> user; override with API_USERS (JSON) in .env. Access level comes from here, never from a request.
+    api_users: str = (
+        '{"dev-public": {"user_id": "public-user", "tenant_id": "acme", "access_level": "public"},'
+        ' "dev-internal": {"user_id": "internal-user", "tenant_id": "acme", "access_level": "internal"},'
+        ' "dev-confidential": {"user_id": "confidential-user", "tenant_id": "acme", "access_level": "confidential"}}'
+    )
     embedding_model: str = "BAAI/bge-base-en-v1.5"
     embedding_dim: int = 768
     chunk_max_tokens: int = 700

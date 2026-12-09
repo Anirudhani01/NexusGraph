@@ -22,9 +22,9 @@ from backend.generation.answer_generator import AnswerOut, build_prompt, generat
 from backend.knowledge_graph.graph_builder import get_driver
 from backend.llm.gemini_client import GeminiClient
 from backend.llm.groq_client import GroqClient
-from backend.retrieval.baselines import GraphOnly, VectorRAG
+from backend.retrieval.baselines import GraphOnly, HybridRAG, VectorRAG
 
-SYSTEMS = {"b1": VectorRAG, "b2": GraphOnly}
+SYSTEMS = {"b1": VectorRAG, "b2": GraphOnly, "b3": HybridRAG}
 
 
 def load_questions(split: str, per_category: int | None, limit: int | None, seed: int = 5) -> list[dict]:

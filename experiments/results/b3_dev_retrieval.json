@@ -1,0 +1,99 @@
+{
+ "system": "b3",
+ "split": "dev",
+ "n_questions": 199,
+ "answered": 0,
+ "overall": {
+  "n": 199,
+  "evidence_recall": 0.9801,
+  "hit": 0.995,
+  "mrr": 0.6518,
+  "ndcg": 0.473,
+  "precision_at_k": 0.4452,
+  "edge_recall": 0.9659,
+  "n_retrieved_docs": 11.0302
+ },
+ "by_category": {
+  "aggregation": {
+   "n": 29,
+   "evidence_recall": 1.0,
+   "hit": 1.0,
+   "mrr": 0.5615,
+   "ndcg": 0.3621,
+   "precision_at_k": 0.4138,
+   "edge_recall": 0.9828,
+   "n_retrieved_docs": 8.5172
+  },
+  "cross_document": {
+   "n": 24,
+   "evidence_recall": 0.9293,
+   "hit": 1.0,
+   "mrr": 0.4167,
+   "ndcg": 0.2921,
+   "precision_at_k": 0.1833,
+   "edge_recall": 0.8453,
+   "n_retrieved_docs": 27.0417
+  },
+  "multi_hop": {
+   "n": 52,
+   "evidence_recall": 0.9759,
+   "hit": 1.0,
+   "mrr": 0.3064,
+   "ndcg": 0.1386,
+   "precision_at_k": 0.1885,
+   "edge_recall": 0.9624,
+   "n_retrieved_docs": 15.2115
+  },
+  "single_hop": {
+   "n": 38,
+   "evidence_recall": 1.0,
+   "hit": 1.0,
+   "mrr": 0.9167,
+   "ndcg": 0.7385,
+   "precision_at_k": 0.6263,
+   "edge_recall": 0.9912,
+   "n_retrieved_docs": 5.9211
+  },
+  "temporal": {
+   "n": 56,
+   "evidence_recall": 0.9821,
+   "hit": 0.9821,
+   "mrr": 0.9405,
+   "ndcg": 0.7383,
+   "precision_at_k": 0.6893,
+   "edge_recall": 0.9955,
+   "n_retrieved_docs": 5.0536
+  }
+ },
+ "by_user_access": {
+  "confidential": {
+   "n": 184,
+   "evidence_recall": 0.9955,
+   "hit": 1.0,
+   "mrr": 0.6764,
+   "ndcg": 0.4974,
+   "precision_at_k": 0.463,
+   "edge_recall": 0.9823,
+   "n_retrieved_docs": 11.1413
+  },
+  "internal": {
+   "n": 15,
+   "evidence_recall": 0.7922,
+   "hit": 0.9333,
+   "mrr": 0.35,
+   "ndcg": 0.1733,
+   "precision_at_k": 0.2267,
+   "edge_recall": 0.7499,
+   "n_retrieved_docs": 9.6667
+  }
+ },
+ "efficiency": {
+  "retrieval_latency_mean_s": 0.0391,
+  "retrieval_latency_p95_s": 0.0461,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "graph_queries_per_question": 1.49
+ },
+ "generation_model": null
+}

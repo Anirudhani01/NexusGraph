@@ -175,3 +175,33 @@ def test_graph_search_filters_access_dates_and_follows_hops(driver):
     assert names == {"Asha Rao"}
     assert graph_search(driver, lk, q, tenant_id="other-tenant")["facts"] == []
     clear_entity_layer(driver)
+
+
+# ---------- week 7: workflow over the real retrievers (test DB), fake LLM
+def test_workflow_with_real_retrievers_never_cites_confidential_docs_to_internal_users(driver, tmp_path):
+    from backend.generation.answer_generator import AnswerOut
+    from backend.ingestion.ingestion_pipeline import ingest
+    from backend.orchestration.nodes import DbRetrievers
+    from backend.orchestration.workflow import build_workflow, run_workflow
+
+    clear_graph(driver)
+    apply_schema(driver)
+    manifest, pick = _subset_manifest(tmp_path)
+    ingest(driver, manifest)
+    conf = {d["document_id"] for d in pick if d["access_level"] == "confidential"}
+    assert conf
+
+    class LLM:  # cites everything it is shown
+        def structured(self, prompt, schema, model=None):
+            import re
+            return AnswerOut(items=["x"], citations=re.findall(r"\[(C\d+)\]", prompt))
+
+    app = build_workflow(DbRetrievers(driver), LLM(), "m")
+    internal = {"user_id": "u", "tenant_id": "acme", "access_level": "internal"}
+    res = run_workflow(app, "project report security policy ownership", internal, "vector")
+    assert res["citations"], "expected some visible evidence"
+    assert not ({c["document_id"] for c in res["citations"]} & conf)
+    full = run_workflow(app, "project report security policy ownership", {**internal, "access_level": "confidential"}, "vector")
+    assert len(full["citations"]) >= len(res["citations"])
+    other = run_workflow(app, "project report", {**internal, "tenant_id": "other"}, "vector")
+    assert other["citations"] == [] and other["llm_calls"] == 0  # nothing visible: no LLM call at all
