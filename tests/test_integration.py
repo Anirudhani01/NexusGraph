@@ -205,3 +205,38 @@ def test_workflow_with_real_retrievers_never_cites_confidential_docs_to_internal
     assert len(full["citations"]) >= len(res["citations"])
     other = run_workflow(app, "project report", {**internal, "tenant_id": "other"}, "vector")
     assert other["citations"] == [] and other["llm_calls"] == 0  # nothing visible: no LLM call at all
+
+
+# ---------- week 9: evidence-guided expansion and inferred ends (test DB)
+def test_guided_expansion_prunes_backtracking_and_inferred_ends(driver):
+    from backend.knowledge_graph.graph_builder import clear_entity_layer
+    from backend.retrieval.aeg import AEGConfig, Guide
+    from backend.retrieval.graph_retriever import EntityLinker, graph_search
+
+    clear_entity_layer(driver)
+    props = "tenant_id:'acme', access_level:'internal', confidence:1.0, source_document_ids:['D1'], source_chunk_ids:['D1_C00'], support_count:1"
+    with driver.session() as s:
+        s.run(f"""
+          CREATE (t:Technology {{technology_id:'T1', name:'Neo4j', aliases:[], tenant_id:'acme', access_level:'internal'}})
+          CREATE (r:Technology {{technology_id:'T2', name:'Redis', aliases:[], tenant_id:'acme', access_level:'internal'}})
+          CREATE (p:Project {{project_id:'P1', name:'Alpha', aliases:[], tenant_id:'acme', access_level:'internal'}})
+          CREATE (a:Employee {{employee_id:'E1', name:'Asha Rao', aliases:[], tenant_id:'acme', access_level:'internal'}})
+          CREATE (b:Employee {{employee_id:'E2', name:'Ben Das', aliases:[], tenant_id:'acme', access_level:'internal'}})
+          CREATE (p)-[:USES {{{props}, vf_key:'', first_observed:'2026-12-09', last_observed:'2026-12-09'}}]->(t)
+          CREATE (p)-[:USES {{{props}, vf_key:'', first_observed:'2026-12-09', last_observed:'2026-12-09'}}]->(r)
+          CREATE (a)-[:WORKS_ON {{{props}, valid_from:'2025-01-01', vf_key:'2025-01-01', first_observed:'2025-02-01', last_observed:'2026-12-09'}}]->(p)
+          CREATE (b)-[:WORKS_ON {{{props}, valid_from:'2025-01-01', vf_key:'2025-01-01', first_observed:'2025-02-01', last_observed:'2025-06-01'}}]->(p)
+        """)
+    lk = EntityLinker(driver)
+    q = "Which employees work on projects that use Neo4j?"
+    plain = {(f["src"]["name"], f["dst"]["name"]) for f in graph_search(driver, lk, q)["facts"]}
+    assert ("Alpha", "Redis") in plain  # unguided traversal wanders back out along USES
+    guided = graph_search(driver, lk, q, guide=Guide(driver, AEGConfig(tau=0.2), q))
+    pairs = {(f["src"]["name"], f["dst"]["name"]) for f in guided["facts"]}
+    assert ("Alpha", "Neo4j") in pairs and ("Asha Rao", "Alpha") in pairs and ("Alpha", "Redis") not in pairs
+    assert all("score" in f and 0 <= f["score"] <= 1 for f in guided["facts"])
+    # Ben Das was last confirmed 2025-06-01 and later documents omit him: gone by 2026-01-01, present before
+    later = {f["src"]["name"] for f in graph_search(driver, lk, "Which employees worked on Alpha on 2026-01-01?")["facts"]}
+    earlier = {f["src"]["name"] for f in graph_search(driver, lk, "Which employees worked on Alpha on 2025-05-01?")["facts"]}
+    assert later == {"Asha Rao"} and earlier == {"Asha Rao", "Ben Das"}
+    clear_entity_layer(driver)

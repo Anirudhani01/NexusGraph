@@ -94,3 +94,10 @@ def test_adaptive_workflow_without_known_entities_uses_vector():
     r = NoEntities()
     out = run_workflow(build_workflow(r, FakeLLM(), "m"), "What is our travel policy?", USER, strategy="adaptive")
     assert out["strategy"] == "vector"
+
+
+def test_meeting_answers_match_regardless_of_date_format():
+    from backend.evaluation.answer_metrics import _n
+    assert _n("Atlas steering meeting, 2025-06-02") == _n("Atlas steering meeting (2025-06-02)") == "atlas steering meeting (2025-06-02)"
+    assert _n("The Data Lake.") == "data lake"
+    assert _n("2025-06-02") == "2025-06-02"

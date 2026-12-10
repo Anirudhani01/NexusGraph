@@ -9,7 +9,9 @@ from backend.retrieval.baselines import Evidence
 def _n(s: str) -> str:
     s = re.sub(r"\s+", " ", s or "").strip().lower()
     s = re.sub(r"^(the|a|an)\s+", "", s)
-    return re.sub(r"[\s.;:,]+$", "", s)
+    s = re.sub(r"[\s.;:,]+$", "", s)
+    m = re.match(r"^(.*?)[\s,]*[(\[]?(\d{4}-\d{2}-\d{2})[)\]]?$", s)  # "title, 2025-06-02" == "title (2025-06-02)"
+    return f"{m.group(1)} ({m.group(2)})" if m and m.group(1) else s
 
 
 def answer_metrics(q: dict, out: AnswerOut) -> dict:

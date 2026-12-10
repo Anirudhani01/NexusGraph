@@ -114,7 +114,7 @@ RETURN elementId(a) AS a_id, elementId(b) AS b_id, type(r) AS rel, outgoing,
        labels(a)[0] AS a_label, coalesce(a.name, a.title, a.description) AS a_name, a.date AS a_date, a.version AS a_ver,
        labels(b)[0] AS b_label, coalesce(b.name, b.title, b.description) AS b_name, b.date AS b_date, b.version AS b_ver,
        r.valid_from AS valid_from, r.valid_to AS valid_to, r.confidence AS confidence,
-       r.first_observed AS first_obs, r.last_observed AS last_obs,
+       r.first_observed AS first_obs, r.last_observed AS last_obs, r.support_count AS support,
        reduce(m = '', v IN [(a)-[x]-() WHERE type(x) = type(r) AND x.last_observed IS NOT NULL | x.last_observed] |
               CASE WHEN v > m THEN v ELSE m END) AS a_latest,
        r.source_document_ids AS docs, r.source_chunk_ids AS chunks, r.access_level AS access
@@ -130,7 +130,8 @@ def inferred_ended(r: dict, as_of: str) -> bool:
 
 
 def graph_search(driver, linker: EntityLinker, question: str, tenant_id: str = "acme", access_level: str = "internal",
-                 max_hops: int | None = None, max_facts: int | None = None, infer_ends: bool = True) -> dict:
+                 max_hops: int | None = None, max_facts: int | None = None, infer_ends: bool = True,
+                 guide=None) -> dict:
     t0 = time.time()
     max_facts = max_facts or settings.graph_max_facts
     types, hops = relation_hints(question)
@@ -146,26 +147,31 @@ def graph_search(driver, linker: EntityLinker, question: str, tenant_id: str = "
             rows = s.run(EXPAND, frontier=list(frontier), types=types, tenant=tenant_id, max_rank=RANK[access_level],
                          as_of=as_of).data()
         queries += 1
-        nxt = set()
+        nxt, new = set(), {}
         for r in rows:
             if infer_ends and inferred_ended(r, as_of):
                 dropped += 1
                 continue
             src, dst = ((r["a_id"], r["b_id"]) if r["outgoing"] else (r["b_id"], r["a_id"]))
             key = (r["rel"], src, dst, r["valid_from"])
-            if key in facts:
+            if key in facts or key in new:
                 continue
             a, b = (("a", "b") if r["outgoing"] else ("b", "a"))
-            facts[key] = {"hop": hop, "relation": r["rel"], "valid_from": r["valid_from"], "valid_to": r["valid_to"],
+            new[key] = {"hop": hop, "_a": r["a_id"], "_b": r["b_id"], "_out": r["outgoing"], "support": r["support"] or 1,
+                          "last_observed": r["last_obs"], "relation": r["rel"], "valid_from": r["valid_from"], "valid_to": r["valid_to"],
                           "confidence": r["confidence"], "source_document_ids": r["docs"] or [],
                           "source_chunk_ids": r["chunks"] or [], "access_level": r["access"],
                           "src": {"label": r[f"{a}_label"], "name": r[f"{a}_name"], "date": r[f"{a}_date"], "version": r[f"{a}_ver"]},
                           "dst": {"label": r[f"{b}_label"], "name": r[f"{b}_name"], "date": r[f"{b}_date"], "version": r[f"{b}_ver"]}}
-            if r["b_id"] not in seen_nodes:
-                nxt.add(r["b_id"])
+        if guide:  # evidence-guided expansion: keep only the facts worth expanding from
+            keep = set(map(id, guide(list(new.values()), hop, question, as_of, tenant_id, access_level)))
+            new = {k: f for k, f in new.items() if id(f) in keep}
+        facts.update(new)
+        nxt = {f["_b"] for f in new.values() if f["_b"] not in seen_nodes}
         seen_nodes |= nxt
         frontier = nxt
-    ranked = sorted(facts.values(), key=lambda f: (f["hop"], -(f["confidence"] or 0), f["relation"], f["src"]["name"], f["dst"]["name"]))
+    ranked = sorted(facts.values(), key=lambda f: (-f["score"] if "score" in f else 0, f["hop"], -(f["confidence"] or 0),
+                                                    f["relation"], f["src"]["name"], f["dst"]["name"]))
     kept = ranked[:max_facts]
     for i, f in enumerate(kept, 1):
         f["fact_id"] = f"G{i}"

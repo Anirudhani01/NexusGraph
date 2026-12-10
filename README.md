@@ -151,7 +151,7 @@ Summary below; see [`PLAN.md`](PLAN.md) for the full revised plan and the reason
 | 3–5 | Ingestion, extraction, entity resolution, provenance/temporal/access properties | Knowledge graph + extraction metrics vs gold |
 | 6–7 | B1 vector RAG, B2 graph retrieval, B3 hybrid, LangGraph workflow, evaluation harness | Baselines measured on dev |
 | 8 | Query classifier (rule + LLM), adaptive router (B4), temporal as-of retrieval | B4 on dev (done) |
-| 9 | Evidence-guided expansion + scoring (B5) | AEG-GraphRAG, tuned on dev |
+| 9 | Evidence-guided expansion + scoring (B5), GEPA/ERE | AEG-GraphRAG, tuned on dev (done) |
 | 10 | Test-set runs, ablations, latency/cost | Experimental results |
 | 11–12 | Failure analysis, React UI, paper, buffer | Research prototype + paper draft |
 
@@ -211,6 +211,13 @@ Use it from the API with `"strategy": "adaptive"`.
 Temporal questions use as-of retrieval: a relationship counts at date *t* if `valid_from ≤ t < valid_to`. Documents rarely
 state that an assignment ended, so for time-varying relationships with no explicit end date, a later document that lists
 the entity's other relationships of that type but omits this one marks it as ended after its last confirmation.
+
+## AEG-GraphRAG, B5 (week 9)
+
+`backend/retrieval/aeg.py` scores graph facts with `S(e) = αV + βG + γC + δT` while it traverses, expands only from facts
+above a threshold, excludes legs that double back, and fuses the facts with the chunks that back them. Run it with
+`--system b5 --classifier llm`; override settings with `--aeg tau=0.7,expansion=0` (switches: `adaptive`, `expansion`,
+`rerank`, `temporal`). Retrieval-only runs cost no LLM calls. Results and an honest reading are in `PLAN.md` section 8.
 
 ## API (week 7)
 

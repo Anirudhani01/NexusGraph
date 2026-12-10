@@ -214,3 +214,53 @@ recall 0.980 for B3 and B4). n=40, so differences under about 0.05 F1 are noise.
 
 **Quota.** Gemini flash-lite also has a 15 requests/minute limit; the client now paces to 13/min. The LLM classifier
 silently fell back to rules for 21 questions when two jobs overlapped; the evaluation now counts fallbacks and warns.
+
+## 8. Execution notes (added during week 9)
+
+**B5 (AEG-GraphRAG)** = the week 8 router plus evidence-guided expansion and scored fusion (`backend/retrieval/aeg.py`).
+Traversal is guided hop by hop: every candidate fact gets `S(e) = aV + bG + cC + dT` (V: cosine of the question to the
+fact's source chunks; G: mean over the path of confidence x relation relevance, as in the design doc; C: confidence raised by
+support count; T: confirmed at or after the as-of date). Facts below tau are neither kept nor expanded from, and a leg that
+doubles back along the same relation is excluded outright. For hybrid questions, chunks are pooled from vector search and from
+chunks that back the kept facts, then ranked by similarity plus a small bonus for backing a kept fact. New metrics: **GEPA**
+(share of expected evidence edges retrieved; equals edge recall), **path exact** (all expected edges retrieved) and **ERE**
+(relevant retrieved items / all retrieved items).
+
+**Tuning (dev only, no LLM calls).** Grid over 8 settings of (alpha, beta, gamma, delta, tau) on the 199 dev questions. Frozen:
+alpha 0.20, beta 0.50, gamma 0.10, delta 0.20, tau 0.72, 40 facts, 5 fused chunks. Setting alpha to 0 raised nothing and cut
+precision to 0.81, so the vector term does help. The threshold is a precision/recall trade: tau 0.73 to 0.76 raised precision
+to 0.93 but cost 4 to 6 points of recall.
+A first fusion that used only fact-supporting chunks lost cross-document evidence (recall 0.82 vs 0.93) and answer F1 there;
+pooling vector and supporting chunks fixed it.
+
+**Retrieval on all 199 dev questions (edge metrics over graph facts of the needed relation types):**
+
+| | edge recall (GEPA) | edge precision | path exact | ERE | prompt tokens (est.) |
+|---|---|---|---|---|---|
+| B2 graph | 0.966 | 0.805 | 0.909 | 0.775 | 449 |
+| B3 hybrid | 0.965 | 0.806 | 0.904 | 0.563 | 1164 |
+| B5 | 0.966 | 0.959 | 0.909 | 0.899 | 437 |
+
+**Ablations on dev retrieval (no LLM; each switch off alone):** no guided expansion: precision 0.806, ERE 0.783. No temporal
+handling: precision 0.857, ERE 0.818 (recall 0.968). No adaptive routing: same quality, prompt 924 tokens vs 428. No reranking:
+identical on these set-based metrics, because ordering only matters when the cut-off truncates or when the LLM reads the list;
+its effect needs the answer-level test in week 10 (and may be nil). No entity resolution needs a graph built without it (week 10).
+
+**Answers, 40 dev questions (8 per category), Groq `gpt-oss-120b`:**
+
+| | F1 | EM | Citation coverage | Citation precision | Prompt tokens |
+|---|---|---|---|---|---|
+| B1 vector | 0.550 | 0.45 | 0.646 | | ~1667 |
+| B2 graph | 0.809 | 0.75 | 0.912 | | 419 |
+| B3 hybrid | 0.857 | 0.75 | 0.873 | 0.904 | 1144 |
+| B4 adaptive | 0.838 | 0.78 | 0.923 | 0.963 | 521 |
+| B5 AEG | 0.834 | 0.78 | 0.931 | 0.965 | 457 |
+
+**Honest reading.** B5 does not beat B4 or B3 on answer F1 here; the differences are within one question at n=40. Its measurable
+gains are in retrieval precision and ERE (0.96 / 0.90 vs 0.81 / 0.56 for B3), and in cost (about 60% smaller prompts than B3
+at equal quality). H3 (guided expansion improves faithfulness) is **not supported** by this sample: citation precision moves
+from 0.963 (B4) to 0.965 (B5). The weights were tuned on the same dev questions, so the retrieval gains are optimistic until
+the test split is run in week 10. B5 is not yet wired into the API workflow.
+
+**Scorer change.** Answers "title, 2025-06-02" and "title (2025-06-02)" now count as equal for every system (the model's date
+format varied with evidence order). All systems were rescored from cache; B1 to B4 numbers moved by under 0.01.

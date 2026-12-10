@@ -37,13 +37,22 @@ def retrieval_metrics(q: dict, ev: Evidence, chunks_per_doc: dict[str, int], k: 
         out["ndcg"] = dcg / ideal if ideal else 0.0
         out["precision_at_k"] = sum(rel) / max(len(rel), 1)
     if ev.facts and scorer is not None and gold_triples is not None:
-        have = {(scorer.ext_key({"type": f["src"]["label"], "name": f["src"]["name"], "date": f["src"].get("date")}),
+        trip = [(scorer.ext_key({"type": f["src"]["label"], "name": f["src"]["name"], "date": f["src"].get("date")}),
                  f["relation"],
                  scorer.ext_key({"type": f["dst"]["label"], "name": f["dst"]["name"], "date": f["dst"].get("date")}))
-                for f in ev.facts}
+                for f in ev.facts]
+        have = set(trip)
         out["edge_recall"] = len(have & gold_triples) / len(gold_triples) if gold_triples else 0.0
         # precision among facts of the relation types the question needs: counts stale or irrelevant edges
         types = {t[1] for t in gold_triples}
         same = {h for h in have if h[1] in types}
         out["edge_precision"] = len(same & gold_triples) / len(same) if same else 0.0
+        # GEPA: share of the expected evidence edges retrieved; path_exact: all of them retrieved
+        out["gepa"] = out["edge_recall"]
+        out["path_exact"] = float(bool(gold_triples) and gold_triples <= have)
+    # ERE: relevant retrieved evidence items / all retrieved evidence items (facts in the gold path, chunks from needed documents)
+    if (ev.facts or ev.chunks) and gold_triples is not None and scorer is not None:
+        rel_f = sum(1 for t in (trip if ev.facts else []) if t in gold_triples)
+        rel_c = sum(1 for c in ev.chunks if c["document_id"] in need)
+        out["ere"] = (rel_f + rel_c) / (len(ev.facts) + len(ev.chunks))
     return out
